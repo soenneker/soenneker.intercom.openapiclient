@@ -15800,7 +15800,7 @@ paths:
         this endpoint records an impression for each banner returned, so call it at the
         point you are about to display the banners, not speculatively.
 
-        Requires the `read_users_companies` or `read_write_users` OAuth scope.
+        Requires the `read_write_users` OAuth scope.
       responses:
         '200':
           description: Successful response
@@ -29488,6 +29488,15 @@ paths:
                     errors:
                     - code: parameter_invalid
                       message: This template's variables aren't fully configured. Map each variable to an attribute, then try again.
+                WhatsApp monthly limit reached:
+                  value:
+                    type: error.list
+                    request_id: 1784636f-337d-44ef-8e5f-4aaadac491d5
+                    errors:
+                    - code: whatsapp_monthly_limit_reached
+                      message: Monthly limit of 100,000 WhatsApp message sends reached.
+                        Sending resumes on the 1st of next month. To keep sending, contact
+                        your account manager.
                 Too many recipients:
                   value:
                     type: error.list
@@ -37428,6 +37437,21 @@ paths:
           description: conflict - duplicate call registration
           content:
             application/json:
+              schema:
+                $ref: "#/components/schemas/error"
+        '422':
+          description: unprocessable entity - data is not a string or an object, or a string field such as call_id or phone_number is a list or object
+          content:
+            application/json:
+              examples:
+                Invalid data type:
+                  value:
+                    type: error.list
+                    request_id: null
+                    errors:
+                    - code: parameter_invalid
+                      field: data
+                      message: data must be a string or an object
               schema:
                 $ref: "#/components/schemas/error"
         default:
@@ -49943,7 +49967,8 @@ components:
             - conversation | back-office ticket\n
             - customer tickets | non-shared back-office ticket\n
             - conversation | tracker ticket\n
-            - customer ticket | tracker ticket"
+            - customer ticket | tracker ticket\n
+            This parameter is only supported for ticket creation requests using API version 2.14 or later. On an earlier version, the ticket is created without the conversation being linked, even when this parameter is present."
           example: '1234'
         company_id:
           type: string
@@ -60117,8 +60142,11 @@ components:
           description: How long the most recent AI Agent (Fin) part of the call lasted, in seconds, returned as a string. Null until the call is matched and that part has ended, or when the call has no AI Agent part.
           example: '45'
         data:
-          type: object
-          description: The metadata object supplied when the call was registered, returned verbatim. Empty object when none was supplied.
+          oneOf:
+          - type: object
+          - type: string
+            example: 'abc123'
+          description: The customer-defined data supplied when the call was registered, returned unchanged as an object or a string. Empty object when none was supplied.
           example:
             masterContactID: 'abc123'
             DNIS: '+18005551212'
@@ -60162,9 +60190,12 @@ components:
           maxLength: 191
           example: 'vendor-internal-abc-123'
         data:
-          type: object
-          description: Additional metadata about the call
-          nullable: true
+          oneOf:
+          - type: object
+            nullable: true
+          - type: string
+            example: 'abc123'
+          description: Customer-defined data about the call, as an object or a string. Stored as sent and returned unchanged in the register and collect responses.
           example:
             key: value
   securitySchemes:

@@ -73,15 +73,15 @@ namespace Soenneker.Intercom.OpenApiClient.Models
         public List<global::Soenneker.Intercom.OpenApiClient.Models.AiCallResponseCallTranscriptItemProperty> CallTranscript { get => _explicitNullValueCallTranscript; set { _explicitNullValueCallTranscript = value; AdditionalData?.Remove("call_transcript"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("call_transcript"); else _explicitNullProperties?.Remove("call_transcript"); } }
         private List<global::Soenneker.Intercom.OpenApiClient.Models.AiCallResponseCallTranscriptItemProperty> _explicitNullValueCallTranscript = default!;
 #endif
-        /// <summary>The metadata object supplied when the call was registered, returned verbatim. Empty object when none was supplied.</summary>
+        /// <summary>The customer-defined data supplied when the call was registered, returned unchanged as an object or a string. Empty object when none was supplied.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Soenneker.Intercom.OpenApiClient.Models.AiCallResponseDataProperty? Data { get => _explicitNullValueData; set { _explicitNullValueData = value; AdditionalData?.Remove("data"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("data"); else _explicitNullProperties?.Remove("data"); } }
-        private global::Soenneker.Intercom.OpenApiClient.Models.AiCallResponseDataProperty? _explicitNullValueData = default!;
+        public global::Soenneker.Intercom.OpenApiClient.Models.AiCallResponseData? Data { get => _explicitNullValueData; set { _explicitNullValueData = value; AdditionalData?.Remove("data"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("data"); else _explicitNullProperties?.Remove("data"); } }
+        private global::Soenneker.Intercom.OpenApiClient.Models.AiCallResponseData? _explicitNullValueData = default!;
 #nullable restore
 #else
-        public global::Soenneker.Intercom.OpenApiClient.Models.AiCallResponseDataProperty Data { get => _explicitNullValueData; set { _explicitNullValueData = value; AdditionalData?.Remove("data"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("data"); else _explicitNullProperties?.Remove("data"); } }
-        private global::Soenneker.Intercom.OpenApiClient.Models.AiCallResponseDataProperty _explicitNullValueData = default!;
+        public global::Soenneker.Intercom.OpenApiClient.Models.AiCallResponseData Data { get => _explicitNullValueData; set { _explicitNullValueData = value; AdditionalData?.Remove("data"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("data"); else _explicitNullProperties?.Remove("data"); } }
+        private global::Soenneker.Intercom.OpenApiClient.Models.AiCallResponseData _explicitNullValueData = default!;
 #endif
         /// <summary>The external call identifier from the call provider</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -204,7 +204,7 @@ namespace Soenneker.Intercom.OpenApiClient.Models
                 { "app_id", n => { AppId = n.GetIntValue(); } },
                 { "call_summary", n => { CallSummary = n.GetStringValue(); } },
                 { "call_transcript", n => { CallTranscript = n.GetCollectionOfObjectValues<global::Soenneker.Intercom.OpenApiClient.Models.AiCallResponseCallTranscriptItemProperty>(global::Soenneker.Intercom.OpenApiClient.Models.AiCallResponseCallTranscriptItemProperty.CreateFromDiscriminatorValue)?.AsList(); } },
-                { "data", n => { Data = n.GetObjectValue<global::Soenneker.Intercom.OpenApiClient.Models.AiCallResponseDataProperty>(global::Soenneker.Intercom.OpenApiClient.Models.AiCallResponseDataProperty.CreateFromDiscriminatorValue); } },
+                { "data", n => { Data = n.GetObjectValue<global::Soenneker.Intercom.OpenApiClient.Models.AiCallResponseData>(global::Soenneker.Intercom.OpenApiClient.Models.AiCallResponseData.CreateFromDiscriminatorValue); } },
                 { "external_call_id", n => { ExternalCallId = n.GetStringValue(); } },
                 { "fin_call_duration", n => { FinCallDuration = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetIntValue(); } },
@@ -227,7 +227,7 @@ namespace Soenneker.Intercom.OpenApiClient.Models
             writer.WriteIntValue("app_id", AppId);
             writer.WriteStringValue("call_summary", CallSummary);
             writer.WriteCollectionOfObjectValues<global::Soenneker.Intercom.OpenApiClient.Models.AiCallResponseCallTranscriptItemProperty>("call_transcript", CallTranscript);
-            writer.WriteObjectValue<global::Soenneker.Intercom.OpenApiClient.Models.AiCallResponseDataProperty>("data", Data);
+            writer.WriteObjectValue<global::Soenneker.Intercom.OpenApiClient.Models.AiCallResponseData>("data", Data);
             writer.WriteStringValue("external_call_id", ExternalCallId);
             writer.WriteStringValue("fin_call_duration", FinCallDuration);
             writer.WriteIntValue("id", Id);

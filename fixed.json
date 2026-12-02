@@ -22446,7 +22446,7 @@
           "Contacts"
         ],
         "summary": "List banners for a contact",
-        "description": "Returns the banners a contact currently matches, so you can display them on\nsurfaces outside the Messenger (native mobile apps, kiosks, embedded tools).\n\nEach banner in the response includes a \u0060view_id\u0060. Use it to record a dismissal\nwith the dismiss endpoint. A returned banner is treated as shown: requesting\nthis endpoint records an impression for each banner returned, so call it at the\npoint you are about to display the banners, not speculatively.\n\nRequires the \u0060read_users_companies\u0060 or \u0060read_write_users\u0060 OAuth scope.\n",
+        "description": "Returns the banners a contact currently matches, so you can display them on\nsurfaces outside the Messenger (native mobile apps, kiosks, embedded tools).\n\nEach banner in the response includes a \u0060view_id\u0060. Use it to record a dismissal\nwith the dismiss endpoint. A returned banner is treated as shown: requesting\nthis endpoint records an impression for each banner returned, so call it at the\npoint you are about to display the banners, not speculatively.\n\nRequires the \u0060read_write_users\u0060 OAuth scope.\n",
         "operationId": "ListContactBanners",
         "parameters": [
           {
@@ -42046,6 +42046,18 @@
                       ]
                     }
                   },
+                  "WhatsApp monthly limit reached": {
+                    "value": {
+                      "type": "error.list",
+                      "request_id": "1784636f-337d-44ef-8e5f-4aaadac491d5",
+                      "errors": [
+                        {
+                          "code": "whatsapp_monthly_limit_reached",
+                          "message": "Monthly limit of 100,000 WhatsApp message sends reached. Sending resumes on the 1st of next month. To keep sending, contact your account manager."
+                        }
+                      ]
+                    }
+                  },
                   "Too many recipients": {
                     "value": {
                       "type": "error.list",
@@ -53326,6 +53338,31 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "unprocessable entity - data is not a string or an object, or a string field such as call_id or phone_number is a list or object",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "Invalid data type": {
+                    "value": {
+                      "type": "error.list",
+                      "request_id": null,
+                      "errors": [
+                        {
+                          "code": "parameter_invalid",
+                          "field": "data",
+                          "message": "data must be a string or an object"
+                        }
+                      ]
+                    }
+                  }
                 }
               }
             }
@@ -73326,7 +73363,7 @@
             "example": "45"
           },
           "data": {
-            "$ref": "#/components/schemas/AiCallResponseDataProperty"
+            "$ref": "#/components/schemas/AiCallResponseData"
           },
           "language": {
             "type": "string",
@@ -73366,7 +73403,7 @@
             "example": "vendor-internal-abc-123"
           },
           "data": {
-            "$ref": "#/components/schemas/RegisterFinVoiceCallRequestDataProperty"
+            "$ref": "#/components/schemas/RegisterFinVoiceCallRequestData"
           }
         },
         "description": "Register a Fin Voice call with Intercom",
@@ -74299,6 +74336,22 @@
               }
             ]
           }
+        }
+      },
+      "RegisterFinVoiceCallRequestData": {
+        "oneOf": [
+          {
+            "type": "object",
+            "nullable": true
+          },
+          {
+            "type": "string",
+            "example": "abc123"
+          }
+        ],
+        "description": "Customer-defined data about the call, as an object or a string. Stored as sent and returned unchanged in the register and collect responses.",
+        "example": {
+          "key": "value"
         }
       },
       "CreateMessageRequestToWhatsAppRecipient": {
@@ -77720,6 +77773,21 @@
           }
         },
         "description": "The workflow configuration."
+      },
+      "AiCallResponseData": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "object"
+          }
+        ],
+        "description": "The customer-defined data supplied when the call was registered, returned unchanged as an object or a string. Empty object when none was supplied.",
+        "example": {
+          "masterContactID": "abc123",
+          "DNIS": "\u002B18005551212"
+        }
       },
       "CreateDataAttributeRequestListAttributeOptionsItem": {
         "type": "object",
@@ -81151,7 +81219,7 @@
           },
           "conversation_to_link_id": {
             "type": "string",
-            "description": "The ID of the conversation you want to link to the ticket. Here are the valid ways of linking two tickets:\n - conversation | back-office ticket\n - customer tickets | non-shared back-office ticket\n - conversation | tracker ticket\n - customer ticket | tracker ticket",
+            "description": "The ID of the conversation you want to link to the ticket. Here are the valid ways of linking two tickets:\n - conversation | back-office ticket\n - customer tickets | non-shared back-office ticket\n - conversation | tracker ticket\n - customer ticket | tracker ticket\n This parameter is only supported for ticket creation requests using API version 2.14 or later. On an earlier version, the ticket is created without the conversation being linked, even when this parameter is present.",
             "example": "1234"
           },
           "company_id": {
@@ -81205,7 +81273,7 @@
           },
           "conversation_to_link_id": {
             "type": "string",
-            "description": "The ID of the conversation you want to link to the ticket. Here are the valid ways of linking two tickets:\n - conversation | back-office ticket\n - customer tickets | non-shared back-office ticket\n - conversation | tracker ticket\n - customer ticket | tracker ticket",
+            "description": "The ID of the conversation you want to link to the ticket. Here are the valid ways of linking two tickets:\n - conversation | back-office ticket\n - customer tickets | non-shared back-office ticket\n - conversation | tracker ticket\n - customer ticket | tracker ticket\n This parameter is only supported for ticket creation requests using API version 2.14 or later. On an earlier version, the ticket is created without the conversation being linked, even when this parameter is present.",
             "example": "1234"
           },
           "company_id": {
@@ -82321,22 +82389,6 @@
       },
       "AiCallResponseIntentItemProperty": {
         "type": "object"
-      },
-      "AiCallResponseDataProperty": {
-        "type": "object",
-        "description": "The metadata object supplied when the call was registered, returned verbatim. Empty object when none was supplied.",
-        "example": {
-          "masterContactID": "abc123",
-          "DNIS": "\u002B18005551212"
-        }
-      },
-      "RegisterFinVoiceCallRequestDataProperty": {
-        "type": "object",
-        "description": "Additional metadata about the call",
-        "nullable": true,
-        "example": {
-          "key": "value"
-        }
       },
       "ConversationPartMetadataQuickReplyOptionsItemTranslationsProperty": {
         "type": "object",
@@ -95311,7 +95363,7 @@
         },
         "conversation_to_link_id": {
           "type": "string",
-          "description": "The ID of the conversation you want to link to the ticket. Here are the valid ways of linking two tickets:\n - conversation | back-office ticket\n - customer tickets | non-shared back-office ticket\n - conversation | tracker ticket\n - customer ticket | tracker ticket",
+          "description": "The ID of the conversation you want to link to the ticket. Here are the valid ways of linking two tickets:\n - conversation | back-office ticket\n - customer tickets | non-shared back-office ticket\n - conversation | tracker ticket\n - customer ticket | tracker ticket\n This parameter is only supported for ticket creation requests using API version 2.14 or later. On an earlier version, the ticket is created without the conversation being linked, even when this parameter is present.",
           "example": "1234"
         },
         "company_id": {
@@ -97848,22 +97900,6 @@
     },
     "AiCallResponseIntentItem": {
       "type": "object"
-    },
-    "AiCallResponseData": {
-      "type": "object",
-      "description": "The metadata object supplied when the call was registered, returned verbatim. Empty object when none was supplied.",
-      "example": {
-        "masterContactID": "abc123",
-        "DNIS": "\u002B18005551212"
-      }
-    },
-    "RegisterFinVoiceCallRequestData": {
-      "type": "object",
-      "description": "Additional metadata about the call",
-      "nullable": true,
-      "example": {
-        "key": "value"
-      }
     },
     "ConversationPartMetadataQuickReplyOptionsItemTranslations": {
       "type": "object",
