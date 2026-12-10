@@ -3070,6 +3070,385 @@
           }
         }
       },
+      "put": {
+        "tags": [
+          "AI Content"
+        ],
+        "summary": "Update an API template source",
+        "description": "You can update an API template source\u0027s \u0060auth_token\u0060, its \u0060template\u0060, or both. A \u0060template\u0060 you send replaces the whole stored template. Updating a source doesn\u0027t start a sync: use [Sync an API template source](/docs/references/preview/rest-api/api.intercom.io/ai-content/syncapitemplatesource) to start one. The \u0060auth_token\u0060 is never returned.\n\nIntercom checks the request and the token as [Create an API template source](/docs/references/preview/rest-api/api.intercom.io/ai-content/createapitemplatesource) does, with the same errors. If you leave out \u0060auth_token\u0060, Intercom keeps the stored token while the template\u0027s \u0060base_url\u0060 is unchanged. If \u0060base_url\u0060 changes, send \u0060auth_token\u0060 again. A source set up in Intercom with a saved authentication token also needs \u0060auth_token\u0060. A successful update clears an earlier rejection of the token, so the source syncs again.\n\nOAuth tokens must have the \u0060read_write_ai_content\u0060 scope. A token that acts for a teammate also needs the teammate\u0027s \u0060manage_knowledge_base_content\u0060 permission.\n",
+        "operationId": "UpdateApiTemplateSource",
+        "parameters": [
+          {
+            "name": "Intercom-Version",
+            "in": "header",
+            "schema": {
+              "$ref": "#/components/schemas/IntercomVersionPreview"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "description": "The unique identifier for the API template source, given by Intercom.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "4182"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateApiTemplateSourceRequest"
+              },
+              "examples": {
+                "replace_token": {
+                  "summary": "Replace the token",
+                  "value": {
+                    "auth_token": "new-vendor-api-token"
+                  }
+                },
+                "edit_template": {
+                  "summary": "Edit the template, keeping the token",
+                  "value": {
+                    "template": {
+                      "name": "Example Docs",
+                      "base_url": "https://api.example.com/v1",
+                      "auth": {
+                        "header": "Authorization",
+                        "value": "Bearer {token}"
+                      },
+                      "tree": {
+                        "path": "/spaces/help-center/pages",
+                        "query": {
+                          "status": "published",
+                          "locale": "en"
+                        },
+                        "nodes": [
+                          "pages"
+                        ],
+                        "children": "pages",
+                        "folder_if": [
+                          {
+                            "type": "group"
+                          }
+                        ],
+                        "folder_if_has_children": true,
+                        "content_if": [
+                          {
+                            "type": "document"
+                          }
+                        ]
+                      },
+                      "item": {
+                        "path": "/spaces/help-center/pages/{page_id}",
+                        "node_values": {
+                          "page_id": [
+                            "id"
+                          ]
+                        }
+                      },
+                      "mapping": {
+                        "id": [
+                          "node",
+                          "id"
+                        ],
+                        "title": [
+                          "node",
+                          "title"
+                        ],
+                        "body": [
+                          "item",
+                          "body"
+                        ],
+                        "updated_at": [
+                          "item",
+                          "updatedAt"
+                        ]
+                      },
+                      "body_format": "html"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "API template source updated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiTemplateSource"
+                },
+                "examples": {
+                  "API template source updated": {
+                    "value": {
+                      "type": "api_template_source",
+                      "id": "4182",
+                      "template": {
+                        "name": "Example Docs",
+                        "base_url": "https://api.example.com/v1",
+                        "auth": {
+                          "header": "Authorization",
+                          "value": "Bearer {token}"
+                        },
+                        "tree": {
+                          "path": "/spaces/help-center/pages",
+                          "query": {
+                            "status": "published"
+                          },
+                          "nodes": [
+                            "pages"
+                          ],
+                          "children": "pages",
+                          "folder_if": [
+                            {
+                              "type": "group"
+                            }
+                          ],
+                          "folder_if_has_children": true,
+                          "content_if": [
+                            {
+                              "type": "document"
+                            }
+                          ]
+                        },
+                        "item": {
+                          "path": "/spaces/help-center/pages/{page_id}",
+                          "node_values": {
+                            "page_id": [
+                              "id"
+                            ]
+                          }
+                        },
+                        "mapping": {
+                          "id": [
+                            "node",
+                            "id"
+                          ],
+                          "title": [
+                            "node",
+                            "title"
+                          ],
+                          "body": [
+                            "item",
+                            "body"
+                          ],
+                          "updated_at": [
+                            "item",
+                            "updatedAt"
+                          ]
+                        },
+                        "body_format": "html"
+                      },
+                      "created_at": 1792713600,
+                      "latest_sync": {
+                        "id": "90817",
+                        "status": "success",
+                        "created_at": 1792713601,
+                        "updated_at": 1792713958
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "Unauthorized": {
+                    "value": {
+                      "type": "error.list",
+                      "request_id": "6d2a9f14-8c37-4e50-b1a6-3f7e0c5d9b82",
+                      "errors": [
+                        {
+                          "code": "unauthorized",
+                          "message": "Access Token Invalid"
+                        }
+                      ]
+                    }
+                  },
+                  "Token lacks required scope": {
+                    "value": {
+                      "type": "error.list",
+                      "request_id": "a3e5b8e2-1234-5678-9abc-def012345678",
+                      "errors": [
+                        {
+                          "code": "token_unauthorized",
+                          "message": "Not authorized to access resource"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The teammate lacks permission, or the workspace can\u0027t fetch external URLs",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "Teammate lacks permission": {
+                    "value": {
+                      "type": "error.list",
+                      "request_id": "2b7e4c91-5a06-4d38-9f2e-c8a1d3b6e074",
+                      "errors": [
+                        {
+                          "code": "action_forbidden",
+                          "message": "Not authorized to access resource",
+                          "data": {
+                            "required_permissions": [
+                              "manage_knowledge_base_content"
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "The workspace can\u0027t fetch external URLs": {
+                    "value": {
+                      "type": "error.list",
+                      "request_id": "9c3f5a82-1e47-4b6d-a0c9-7d2e8f4b1a36",
+                      "errors": [
+                        {
+                          "code": "action_forbidden",
+                          "message": "This workspace can\u0027t fetch external URLs yet. Contact support to enable it."
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "API template source not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "API template source not found": {
+                    "value": {
+                      "type": "error.list",
+                      "request_id": "5e8b2d47-0c91-4f3a-b6e5-a2d7c4f9e130",
+                      "errors": [
+                        {
+                          "code": "not_found",
+                          "message": "Resource Not Found"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "A sync is running",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "Sync running": {
+                    "value": {
+                      "type": "error.list",
+                      "request_id": "7a1d6e30-4b85-4c2f-9e7a-d0b3f5c8a291",
+                      "errors": [
+                        {
+                          "code": "conflict",
+                          "message": "This source is syncing: try again when the sync finishes"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "Base URL changed without a token": {
+                    "value": {
+                      "type": "error.list",
+                      "request_id": "3f9c1b84-6d27-4a5e-8b0f-e4a2c7d5b918",
+                      "errors": [
+                        {
+                          "code": "parameter_not_found",
+                          "field": "auth_token",
+                          "message": "A token is required"
+                        }
+                      ]
+                    }
+                  },
+                  "Saved token not kept": {
+                    "value": {
+                      "type": "error.list",
+                      "request_id": "8d4a0e63-2f19-4b7c-a5d8-1c6e9b3f7a25",
+                      "errors": [
+                        {
+                          "code": "parameter_not_found",
+                          "field": "auth_token",
+                          "message": "This source uses a saved token, which this API can\u0027t keep: send auth_token"
+                        }
+                      ]
+                    }
+                  },
+                  "Template fails a check": {
+                    "value": {
+                      "type": "error.list",
+                      "request_id": "0e6b3a95-7c48-4d21-b9f6-5a1d8e2c4f73",
+                      "errors": [
+                        {
+                          "code": "parameter_invalid",
+                          "field": "template.base_url",
+                          "message": "base_url fails the not_https check"
+                        }
+                      ]
+                    }
+                  },
+                  "Variables sent": {
+                    "value": {
+                      "type": "error.list",
+                      "request_id": "c4f8a2d6-9b13-4e70-8a5c-3d0e7b1f6a49",
+                      "errors": [
+                        {
+                          "code": "parameter_invalid",
+                          "field": "template.variables",
+                          "message": "variables is no longer supported: write each value into the template itself"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
       "parameters": [
         {
           "name": "id",
@@ -41042,7 +41421,8 @@
                           "available_on": [
                             "inbox",
                             "messenger"
-                          ]
+                          ],
+                          "actions": []
                         },
                         {
                           "type": "macro",
@@ -41059,7 +41439,8 @@
                           ],
                           "available_on": [
                             "inbox"
-                          ]
+                          ],
+                          "actions": []
                         }
                       ],
                       "pages": {
@@ -41089,7 +41470,8 @@
                           "available_on": [
                             "inbox",
                             "messenger"
-                          ]
+                          ],
+                          "actions": []
                         },
                         {
                           "type": "macro",
@@ -41104,7 +41486,8 @@
                           "available_on": [
                             "inbox",
                             "messenger"
-                          ]
+                          ],
+                          "actions": []
                         }
                       ],
                       "pages": {
@@ -41133,7 +41516,8 @@
                           "visible_to_team_ids": [],
                           "available_on": [
                             "inbox"
-                          ]
+                          ],
+                          "actions": []
                         }
                       ],
                       "pages": {
@@ -41162,7 +41546,8 @@
                           ],
                           "available_on": [
                             "inbox"
-                          ]
+                          ],
+                          "actions": []
                         }
                       ],
                       "pages": {
@@ -41201,7 +41586,8 @@
                           "visible_to_team_ids": [],
                           "available_on": [
                             "inbox"
-                          ]
+                          ],
+                          "actions": []
                         }
                       ],
                       "pages": {
@@ -41309,6 +41695,454 @@
             "source": "require \u0027net/http\u0027\nrequire \u0027json\u0027\n\nuri = URI(\u0027https://api.intercom.io/macros\u0027)\nparams = {\n  per_page: 25,\n  starting_after: \u0027WzE3MTk0OTM3NTcuMCwgIjEyMyJd\u0027\n}\nuri.query = URI.encode_www_form(params)\n\nhttp = Net::HTTP.new(uri.host, uri.port)\nhttp.use_ssl = true\n\nrequest = Net::HTTP::Get.new(uri)\nrequest[\u0027Authorization\u0027] = \u0027Bearer \u003CYOUR_ACCESS_TOKEN\u003E\u0027\nrequest[\u0027Accept\u0027] = \u0027application/json\u0027\nrequest[\u0027Intercom-Version\u0027] = \u0027Preview\u0027\n\nresponse = http.request(request)\nmacros = JSON.parse(response.body)\n"
           }
         ]
+      },
+      "post": {
+        "tags": [
+          "Macros"
+        ],
+        "summary": "Create a macro",
+        "description": "You can create a macro in your workspace, choose who can see it, and add actions that run on the conversation when a teammate uses it.\n\nSend the content as either \u0060body\u0060 or \u0060blocks\u0060, not both. \u0060body\u0060 takes the same HTML that [Retrieve a macro](/docs/references/preview/rest-api/api.intercom.io/macros/getmacro) returns, including \u0060\u003Cattribute key=\u0022...\u0022 default=\u0022...\u0022/\u003E\u0060 placeholders, so you can copy a macro by sending its \u0060body\u0060 back unchanged. If the HTML holds content that a macro can\u0027t store as written, such as a horizontal rule, the request fails with an \u0060unsupported_html\u0060 error and no macro is created.\n\nImages in \u0060body\u0060 or \u0060blocks\u0060 are copied into Intercom, and the macro uses the copies. Images already hosted by Intercom in your workspace are kept as they are. If an image can\u0027t be downloaded, the request fails with an \u0060unsupported_html\u0060 error and no macro is created.\n\nThe access token must belong to a teammate who can manage and create macros. OAuth tokens must have the \u0060read_write_macros\u0060 scope.\n",
+        "operationId": "CreateMacro",
+        "parameters": [
+          {
+            "name": "Intercom-Version",
+            "in": "header",
+            "schema": {
+              "$ref": "#/components/schemas/IntercomVersionPreview"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateMacroRequest"
+              },
+              "examples": {
+                "blocks_with_actions": {
+                  "summary": "Team macro from blocks, with actions",
+                  "value": {
+                    "name": "Password reset",
+                    "visible_to": "specific_teams",
+                    "visible_to_team_ids": [
+                      "123456"
+                    ],
+                    "blocks": [
+                      {
+                        "type": "paragraph",
+                        "text": "Hi {{first_name | fallback: \u0022there\u0022}}, you can reset your password from the sign-in page."
+                      }
+                    ],
+                    "actions": [
+                      {
+                        "type": "add-tag-to-conversation",
+                        "data": {
+                          "tag_id": "7890"
+                        }
+                      },
+                      {
+                        "type": "snooze-conversation",
+                        "data": {
+                          "snoozed_until": "hours",
+                          "selected_hours": 4
+                        }
+                      }
+                    ]
+                  }
+                },
+                "html_body": {
+                  "summary": "Macro from an HTML body",
+                  "value": {
+                    "name": "Order shipped",
+                    "body": "\u003Cp\u003EHi \u003Cattribute key=\u0022first_name\u0022 default=\u0022there\u0022/\u003E, your order is on its way.\u003C/p\u003E"
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Macro created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Macro"
+                },
+                "examples": {
+                  "Macro created": {
+                    "value": {
+                      "type": "macro",
+                      "id": "4567",
+                      "name": "Password reset",
+                      "body": "\u003Cp\u003EHi \u003Cattribute key=\u0022first_name\u0022 default=\u0022there\u0022/\u003E, you can reset your password from the sign-in page.\u003C/p\u003E",
+                      "body_text": "Hi {{first_name | fallback: \u0022there\u0022}}, you can reset your password from the sign-in page.",
+                      "created_at": "2026-11-02T10:15:00.000Z",
+                      "updated_at": "2026-11-02T10:15:00.000Z",
+                      "visible_to": "specific_teams",
+                      "visible_to_team_ids": [
+                        "123456"
+                      ],
+                      "available_on": [
+                        "inbox"
+                      ],
+                      "actions": [
+                        {
+                          "type": "add-tag-to-conversation",
+                          "data": {
+                            "tag_id": "7890"
+                          }
+                        },
+                        {
+                          "type": "snooze-conversation",
+                          "data": {
+                            "snoozed_until": "hours",
+                            "selected_hours": 4
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "Both body and blocks": {
+                    "value": {
+                      "type": "error.list",
+                      "request_id": "3f6b2c1e-8a4d-4e7b-9c05-1d2e3f4a5b6c",
+                      "errors": [
+                        {
+                          "code": "parameter_invalid",
+                          "message": "Provide either body or blocks, not both"
+                        }
+                      ]
+                    }
+                  },
+                  "Body too large": {
+                    "value": {
+                      "type": "error.list",
+                      "request_id": "7a1c9e2b-4d3f-4b8a-a6e5-0f1e2d3c4b5a",
+                      "errors": [
+                        {
+                          "code": "parameter_invalid",
+                          "message": "body must be at most 20480 bytes"
+                        }
+                      ]
+                    }
+                  },
+                  "Unsupported HTML": {
+                    "value": {
+                      "type": "error.list",
+                      "request_id": "9e8d7c6b-5a4f-4e3d-b2c1-a0b9c8d7e6f5",
+                      "errors": [
+                        {
+                          "code": "unsupported_html",
+                          "message": "Nested lists and multiple blocks inside a list item are not supported in macros"
+                        }
+                      ]
+                    }
+                  },
+                  "Image not downloadable": {
+                    "value": {
+                      "type": "error.list",
+                      "request_id": "5c6d7e8f-9a0b-4c1d-8e2f-3a4b5c6d7e8f",
+                      "errors": [
+                        {
+                          "code": "unsupported_html",
+                          "message": "Image not found at URL https://images.example.org/reset-password.png"
+                        }
+                      ]
+                    }
+                  },
+                  "Name too long": {
+                    "value": {
+                      "type": "error.list",
+                      "request_id": "2b3c4d5e-6f70-4812-9a3b-c4d5e6f70819",
+                      "errors": [
+                        {
+                          "code": "parameter_invalid",
+                          "message": "Name too long"
+                        }
+                      ]
+                    }
+                  },
+                  "Content too large": {
+                    "value": {
+                      "type": "error.list",
+                      "request_id": "5d6e7f80-9a1b-4c2d-8e3f-40516273849a",
+                      "errors": [
+                        {
+                          "code": "parameter_invalid",
+                          "message": "Body too large"
+                        }
+                      ]
+                    }
+                  },
+                  "Invalid visible_to": {
+                    "value": {
+                      "type": "error.list",
+                      "request_id": "1a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d",
+                      "errors": [
+                        {
+                          "code": "parameter_invalid",
+                          "message": "visible_to must be one of everyone, specific_teams"
+                        }
+                      ]
+                    }
+                  },
+                  "Missing team IDs": {
+                    "value": {
+                      "type": "error.list",
+                      "request_id": "6c7d8e9f-0a1b-4c2d-9e3f-4a5b6c7d8e9f",
+                      "errors": [
+                        {
+                          "code": "parameter_invalid",
+                          "message": "visible_to_team_ids is required when visible_to is specific_teams"
+                        }
+                      ]
+                    }
+                  },
+                  "Team from another workspace": {
+                    "value": {
+                      "type": "error.list",
+                      "request_id": "8f9e0d1c-2b3a-4c5d-8e6f-7a8b9c0d1e2f",
+                      "errors": [
+                        {
+                          "code": "parameter_invalid",
+                          "message": "visible_to_team_ids must belong to this workspace"
+                        }
+                      ]
+                    }
+                  },
+                  "Unsupported action type": {
+                    "value": {
+                      "type": "error.list",
+                      "request_id": "0d1e2f3a-4b5c-4d6e-9f7a-8b9c0d1e2f3a",
+                      "errors": [
+                        {
+                          "code": "parameter_invalid",
+                          "message": "action type \u0027reply-to-conversation\u0027 is not supported"
+                        }
+                      ]
+                    }
+                  },
+                  "Unsupported action data key": {
+                    "value": {
+                      "type": "error.list",
+                      "request_id": "4e5f6a7b-8c9d-4e0f-a1b2-c3d4e5f6a7b8",
+                      "errors": [
+                        {
+                          "code": "parameter_invalid",
+                          "message": "add-tag-to-conversation does not support data.name"
+                        }
+                      ]
+                    }
+                  },
+                  "ID not in workspace": {
+                    "value": {
+                      "type": "error.list",
+                      "request_id": "b1c2d3e4-f5a6-4b7c-8d9e-0f1a2b3c4d5e",
+                      "errors": [
+                        {
+                          "code": "parameter_invalid",
+                          "message": "add-tag-to-conversation references an id that does not exist in this workspace"
+                        }
+                      ]
+                    }
+                  },
+                  "Missing snooze timestamp": {
+                    "value": {
+                      "type": "error.list",
+                      "request_id": "c2d3e4f5-a6b7-4c8d-9e0f-1a2b3c4d5e6f",
+                      "errors": [
+                        {
+                          "code": "parameter_invalid",
+                          "message": "snooze-conversation requires custom_snoozed_until when snoozed_until is custom_timer"
+                        }
+                      ]
+                    }
+                  },
+                  "Unsupported API version": {
+                    "value": {
+                      "type": "error.list",
+                      "request_id": "d3e4f5a6-b7c8-4d9e-8f0a-2b3c4d5e6f7a",
+                      "errors": [
+                        {
+                          "code": "intercom_version_invalid",
+                          "message": "Requested resource is not available in current API version"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "Unauthorized": {
+                    "value": {
+                      "type": "error.list",
+                      "request_id": "e4f5a6b7-c8d9-4e0f-9a1b-3c4d5e6f7a8b",
+                      "errors": [
+                        {
+                          "code": "unauthorized",
+                          "message": "Access Token Invalid"
+                        }
+                      ]
+                    }
+                  },
+                  "Token lacks required scope": {
+                    "value": {
+                      "type": "error.list",
+                      "request_id": "f5a6b7c8-d9e0-4f1a-8b2c-4d5e6f7a8b9c",
+                      "errors": [
+                        {
+                          "code": "token_unauthorized",
+                          "message": "Not authorized to access resource"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "Teammate can\u0027t create macros": {
+                    "value": {
+                      "type": "error.list",
+                      "request_id": "a6b7c8d9-e0f1-4a2b-9c3d-5e6f7a8b9c0d",
+                      "errors": [
+                        {
+                          "code": "forbidden",
+                          "message": "You don\u0027t have permission to create macros"
+                        }
+                      ]
+                    }
+                  },
+                  "Team macros not available": {
+                    "value": {
+                      "type": "error.list",
+                      "request_id": "b7c8d9e0-f1a2-4b3c-8d4e-6f7a8b9c0d1e",
+                      "errors": [
+                        {
+                          "code": "forbidden",
+                          "message": "You don\u0027t have permission to create team macros"
+                        }
+                      ]
+                    }
+                  },
+                  "Token not linked to a teammate": {
+                    "value": {
+                      "type": "error.list",
+                      "request_id": "c8d9e0f1-a2b3-4c4d-9e5f-7a8b9c0d1e2f",
+                      "errors": [
+                        {
+                          "code": "forbidden",
+                          "message": "Creating macros requires an OAuth access token"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "Invalid block type": {
+                    "value": {
+                      "type": "error.list",
+                      "request_id": "d9e0f1a2-b3c4-4d5e-8f6a-8b9c0d1e2f3a",
+                      "errors": [
+                        {
+                          "code": "data_invalid",
+                          "message": "Invalid block Invalid block type"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Macro created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Macro"
+                },
+                "examples": {
+                  "Macro created": {
+                    "value": {
+                      "type": "macro",
+                      "id": "4567",
+                      "name": "Password reset",
+                      "body": "\u003Cp\u003EHi \u003Cattribute key=\u0022first_name\u0022 default=\u0022there\u0022/\u003E, you can reset your password from the sign-in page.\u003C/p\u003E",
+                      "body_text": "Hi {{first_name | fallback: \u0022there\u0022}}, you can reset your password from the sign-in page.",
+                      "created_at": "2026-11-02T10:15:00.000Z",
+                      "updated_at": "2026-11-02T10:15:00.000Z",
+                      "visible_to": "specific_teams",
+                      "visible_to_team_ids": [
+                        "123456"
+                      ],
+                      "available_on": [
+                        "inbox"
+                      ],
+                      "actions": [
+                        {
+                          "type": "add-tag-to-conversation",
+                          "data": {
+                            "tag_id": "7890"
+                          }
+                        },
+                        {
+                          "type": "snooze-conversation",
+                          "data": {
+                            "snoozed_until": "hours",
+                            "selected_hours": 4
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            "x-client-success-response-status": "201"
+          }
+        }
       }
     },
     "/macros/{id}": {
@@ -41365,6 +42199,20 @@
                       "available_on": [
                         "inbox",
                         "messenger"
+                      ],
+                      "actions": [
+                        {
+                          "type": "assign-conversation",
+                          "data": {
+                            "assignee_id": "456"
+                          }
+                        },
+                        {
+                          "type": "add-tag-to-conversation",
+                          "data": {
+                            "tag_id": "7890"
+                          }
+                        }
                       ]
                     }
                   },
@@ -41385,7 +42233,8 @@
                       ],
                       "available_on": [
                         "messenger"
-                      ]
+                      ],
+                      "actions": []
                     }
                   },
                   "technical_support": {
@@ -41402,7 +42251,8 @@
                       "visible_to_team_ids": [],
                       "available_on": [
                         "inbox"
-                      ]
+                      ],
+                      "actions": []
                     }
                   },
                   "simple_greeting": {
@@ -41420,7 +42270,8 @@
                       "available_on": [
                         "inbox",
                         "messenger"
-                      ]
+                      ],
+                      "actions": []
                     }
                   }
                 }
@@ -64779,6 +65630,68 @@
         },
         "description": "You can add an External Page to your Fin Content Library."
       },
+      "CreateMacroRequest": {
+        "title": "Create Macro Request",
+        "required": [
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "maxLength": 140,
+            "type": "string",
+            "description": "The name of the macro.",
+            "example": "Password reset"
+          },
+          "body": {
+            "type": "string",
+            "description": "The content of the macro as HTML, in the format the macro\u0027s \u0060body\u0060 field returns. Write placeholders as \u0060\u003Cattribute key=\u0022first_name\u0022 default=\u0022there\u0022/\u003E\u0060. Up to 20,480 bytes.",
+            "example": "\u003Cp\u003EHi \u003Cattribute key=\u0022first_name\u0022 default=\u0022there\u0022/\u003E, your order is on its way.\u003C/p\u003E"
+          },
+          "blocks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MacroBlock"
+            },
+            "description": "The content of the macro as blocks. Up to 64 KB once serialized.",
+            "example": [
+              {
+                "type": "paragraph",
+                "text": "Hi {{first_name | fallback: \u0022there\u0022}}, you can reset your password from the sign-in page."
+              }
+            ]
+          },
+          "visible_to": {
+            "$ref": "#/components/schemas/CreateMacroRequestVisibleTo"
+          },
+          "visible_to_team_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The team IDs that can view the macro. Required when \u0060visible_to\u0060 is \u0060specific_teams\u0060. Each team must belong to your workspace.",
+            "example": [
+              "123456"
+            ]
+          },
+          "actions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MacroAction"
+            },
+            "description": "The actions applied to the conversation when a teammate uses the macro.",
+            "example": [
+              {
+                "type": "add-tag-to-conversation",
+                "data": {
+                  "tag_id": "7890"
+                }
+              }
+            ]
+          }
+        },
+        "description": "The macro to create. Send either \u0060body\u0060 or \u0060blocks\u0060, not both."
+      },
       "CreateMessageRequest": {
         "title": "Create Message Request Payload",
         "type": "object",
@@ -69714,10 +70627,110 @@
               "inbox",
               "messenger"
             ]
+          },
+          "actions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MacroAction"
+            },
+            "description": "The actions applied to the conversation when a teammate uses the macro.",
+            "example": [
+              {
+                "type": "add-tag-to-conversation",
+                "data": {
+                  "tag_id": "7890"
+                }
+              }
+            ]
           }
         },
         "description": "A macro is a pre-defined response template (saved reply) that can be used to quickly reply to conversations.",
         "nullable": true,
+        "x-tags": [
+          "Macros"
+        ]
+      },
+      "MacroAction": {
+        "title": "Macro Action",
+        "required": [
+          "type"
+        ],
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/MacroActionType"
+          },
+          "data": {
+            "$ref": "#/components/schemas/MacroActionData"
+          }
+        },
+        "description": "An action applied to the conversation when a teammate uses the macro. \u0060data\u0060 can only hold the keys listed for the action\u0027s \u0060type\u0060:\n\n| \u0060type\u0060 | \u0060data\u0060 keys |\n|---|---|\n| \u0060assign-conversation\u0060 | \u0060assignee_id\u0060 |\n| \u0060assign-conversation-to-owner\u0060 | none |\n| \u0060change-conversation-priority\u0060 | \u0060priority\u0060 |\n| \u0060add-tag-to-conversation\u0060 | \u0060tag_id\u0060 |\n| \u0060set-conversation-data-attribute\u0060 | \u0060attribute_identifier\u0060 and \u0060value\u0060 |\n| \u0060close-conversation\u0060 | none |\n| \u0060open-conversation\u0060 | none |\n| \u0060snooze-conversation\u0060 | \u0060snoozed_until\u0060, plus the keys that value takes |\n| \u0060send-workflow\u0060 | \u0060workflow_instance_id\u0060 |\n| \u0060workflow-connector-action\u0060 | \u0060workflow_connector_action_id\u0060 |\n| \u0060add-conversation-topic\u0060 | \u0060topic_id\u0060 |\n| \u0060set-ticket-custom-state\u0060 | \u0060ticket_custom_state_id\u0060 |\n\nSend IDs as strings. Every ID must belong to your workspace.\n",
+        "x-tags": [
+          "Macros"
+        ]
+      },
+      "MacroBlock": {
+        "title": "Macro Block",
+        "required": [
+          "type"
+        ],
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/MacroBlockType"
+          },
+          "text": {
+            "type": "string",
+            "description": "The text of the block.",
+            "example": "Thanks for getting in touch."
+          },
+          "align": {
+            "$ref": "#/components/schemas/MacroBlockAlign"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The items of the list.",
+            "example": [
+              "Sign out",
+              "Clear your cache",
+              "Sign back in"
+            ]
+          },
+          "linkUrl": {
+            "type": "string",
+            "description": "The URL the button or image links to.",
+            "example": "https://help.example.org/contact"
+          },
+          "url": {
+            "type": "string",
+            "description": "The URL of the image. When you create a macro, the image is copied into Intercom.",
+            "example": "https://images.example.org/reset-password.png"
+          },
+          "width": {
+            "type": "integer",
+            "description": "The width of the image in pixels.",
+            "example": 600
+          },
+          "height": {
+            "type": "integer",
+            "description": "The height of the image in pixels.",
+            "example": 400
+          },
+          "provider": {
+            "type": "string",
+            "description": "The video provider, such as \u0060youtube\u0060, \u0060vimeo\u0060, \u0060wistia\u0060 or \u0060loom\u0060.",
+            "example": "youtube"
+          },
+          "id": {
+            "type": "string",
+            "description": "The unique identifier for the video at its provider.",
+            "example": "a1B2c3D4e5F"
+          }
+        },
+        "description": "A block of macro content. Each \u0060type\u0060 takes its own fields:\n\n- \u0060paragraph\u0060, \u0060heading\u0060 and \u0060subheading\u0060: \u0060text\u0060, and optionally \u0060align\u0060.\n- \u0060unorderedList\u0060 and \u0060orderedList\u0060: \u0060items\u0060.\n- \u0060code\u0060: \u0060text\u0060.\n- \u0060button\u0060: \u0060text\u0060 and \u0060linkUrl\u0060.\n- \u0060image\u0060: \u0060url\u0060, and optionally \u0060width\u0060, \u0060height\u0060 and \u0060linkUrl\u0060.\n- \u0060video\u0060: \u0060provider\u0060 and \u0060id\u0060.\n\nParagraph and list text can include the inline tags \u0060\u003Cb\u003E\u0060, \u0060\u003Ci\u003E\u0060, \u0060\u003Cu\u003E\u0060, \u0060\u003Cs\u003E\u0060, \u0060\u003Ccode\u003E\u0060, \u0060\u003Ca href=\u0022...\u0022\u003E\u0060 and \u0060\u003Cbr\u003E\u0060, and placeholders such as \u0060{{first_name | fallback: \u0022there\u0022}}\u0060. A malformed placeholder returns a \u0060422\u0060.\n",
         "x-tags": [
           "Macros"
         ]
@@ -72494,6 +73507,21 @@
         },
         "description": "You can stage a draft for a published article. Only the fields below are staged; any other field in the request body is validated but not applied.",
         "nullable": true
+      },
+      "UpdateApiTemplateSourceRequest": {
+        "title": "Update API Template Source Payload",
+        "type": "object",
+        "properties": {
+          "template": {
+            "$ref": "#/components/schemas/ApiTemplate"
+          },
+          "auth_token": {
+            "type": "string",
+            "description": "A new API token for the knowledge base, sent as \u0060template.auth\u0060 describes, or as a \u0060{token}\u0060 query value. It can only use printable ASCII characters. Required when \u0060template.base_url\u0060 changes. It\u0027s never returned.",
+            "example": "new-vendor-api-token"
+          }
+        },
+        "description": "The request body for updating an API template source."
       },
       "UpdateArticleRequest": {
         "title": "Update Article Request Payload",
@@ -77096,6 +78124,90 @@
           }
         },
         "description": "Pagination metadata."
+      },
+      "MacroActionData": {
+        "type": "object",
+        "properties": {
+          "assignee_id": {
+            "type": "string",
+            "description": "The unique identifier for the teammate or team to assign the conversation to, or \u0060\u00220\u0022\u0060 to unassign it.",
+            "example": "123"
+          },
+          "priority": {
+            "type": "boolean",
+            "description": "Whether to mark the conversation as priority.",
+            "example": true
+          },
+          "tag_id": {
+            "type": "string",
+            "description": "The unique identifier for the tag to add.",
+            "example": "7890"
+          },
+          "attribute_identifier": {
+            "type": "string",
+            "description": "The unique identifier for the conversation data attribute to set. The attribute must be editable by teammates.",
+            "example": "15"
+          },
+          "value": {
+            "description": "The value to set the conversation data attribute to.",
+            "example": "Billing"
+          },
+          "snoozed_until": {
+            "$ref": "#/components/schemas/MacroActionDataSnoozedUntil"
+          },
+          "custom_snoozed_until": {
+            "type": "string",
+            "description": "The time to snooze until, as a future ISO 8601 timestamp. Only allowed when \u0060snoozed_until\u0060 is \u0060custom_timer\u0060.",
+            "example": "2026-12-01T09:00:00Z"
+          },
+          "author_timezone": {
+            "type": "string",
+            "description": "The time zone used to work out the snooze time.",
+            "example": "Europe/Dublin"
+          },
+          "selected_days": {
+            "minimum": 0,
+            "type": "integer",
+            "description": "The number of days to snooze for, counted from when a teammate applies the macro. Only allowed when \u0060snoozed_until\u0060 is \u0060relative\u0060.",
+            "example": 1
+          },
+          "selected_hours": {
+            "minimum": 0,
+            "type": "integer",
+            "description": "The number of hours to snooze for, counted from when a teammate applies the macro. Only allowed when \u0060snoozed_until\u0060 is \u0060relative\u0060 or \u0060hours\u0060.",
+            "example": 4
+          },
+          "selected_minutes": {
+            "minimum": 0,
+            "type": "integer",
+            "description": "The number of minutes to snooze for, counted from when a teammate applies the macro. Only allowed when \u0060snoozed_until\u0060 is \u0060relative\u0060.",
+            "example": 30
+          },
+          "workflow_instance_id": {
+            "type": "string",
+            "description": "The unique identifier for the workflow to send.",
+            "example": "2345"
+          },
+          "workflow_connector_action_id": {
+            "type": "string",
+            "description": "The unique identifier for the workflow connector action to run.",
+            "example": "3456"
+          },
+          "topic_id": {
+            "type": "string",
+            "description": "The unique identifier for the conversation topic to add.",
+            "example": "4567"
+          },
+          "ticket_custom_state_id": {
+            "type": "string",
+            "description": "The unique identifier for the ticket state to set.",
+            "example": "5678"
+          }
+        },
+        "description": "The settings for the action. Send \u0060{}\u0060 for an action that takes none.",
+        "example": {
+          "tag_id": "7890"
+        }
       },
       "MacroListPages": {
         "type": "object",
@@ -87131,6 +88243,29 @@
           ]
         }
       },
+      "CreateMacroRequestVisibleTo": {
+        "enum": [
+          "everyone",
+          "specific_teams"
+        ],
+        "type": "string",
+        "description": "Who can view the macro.",
+        "example": "specific_teams",
+        "x-ms-enum": {
+          "name": "CreateMacroRequestVisibleTo",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "everyone",
+              "name": "Everyone"
+            },
+            {
+              "value": "specific_teams",
+              "name": "SpecificTeams"
+            }
+          ]
+        }
+      },
       "CreateMessageRequestMessageType": {
         "enum": [
           "in_app",
@@ -89079,6 +90214,170 @@
             {
               "value": "messenger",
               "name": "Messenger"
+            }
+          ]
+        }
+      },
+      "MacroActionType": {
+        "enum": [
+          "assign-conversation",
+          "assign-conversation-to-owner",
+          "change-conversation-priority",
+          "add-tag-to-conversation",
+          "set-conversation-data-attribute",
+          "close-conversation",
+          "open-conversation",
+          "snooze-conversation",
+          "send-workflow",
+          "workflow-connector-action",
+          "add-conversation-topic",
+          "set-ticket-custom-state"
+        ],
+        "type": "string",
+        "description": "The action to apply.",
+        "example": "add-tag-to-conversation",
+        "x-ms-enum": {
+          "name": "MacroActionType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "assign-conversation",
+              "name": "AssignConversation"
+            },
+            {
+              "value": "assign-conversation-to-owner",
+              "name": "AssignConversationToOwner"
+            },
+            {
+              "value": "change-conversation-priority",
+              "name": "ChangeConversationPriority"
+            },
+            {
+              "value": "add-tag-to-conversation",
+              "name": "AddTagToConversation"
+            },
+            {
+              "value": "set-conversation-data-attribute",
+              "name": "SetConversationDataAttribute"
+            },
+            {
+              "value": "close-conversation",
+              "name": "CloseConversation"
+            },
+            {
+              "value": "open-conversation",
+              "name": "OpenConversation"
+            },
+            {
+              "value": "snooze-conversation",
+              "name": "SnoozeConversation"
+            },
+            {
+              "value": "send-workflow",
+              "name": "SendWorkflow"
+            },
+            {
+              "value": "workflow-connector-action",
+              "name": "WorkflowConnectorAction"
+            },
+            {
+              "value": "add-conversation-topic",
+              "name": "AddConversationTopic"
+            },
+            {
+              "value": "set-ticket-custom-state",
+              "name": "SetTicketCustomState"
+            }
+          ]
+        }
+      },
+      "MacroBlockType": {
+        "enum": [
+          "paragraph",
+          "heading",
+          "subheading",
+          "unorderedList",
+          "orderedList",
+          "code",
+          "button",
+          "image",
+          "video"
+        ],
+        "type": "string",
+        "description": "The type of block.",
+        "example": "paragraph",
+        "x-ms-enum": {
+          "name": "MacroBlockType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "paragraph",
+              "name": "Paragraph"
+            },
+            {
+              "value": "heading",
+              "name": "Heading"
+            },
+            {
+              "value": "subheading",
+              "name": "Subheading"
+            },
+            {
+              "value": "unorderedList",
+              "name": "UnorderedList"
+            },
+            {
+              "value": "orderedList",
+              "name": "OrderedList"
+            },
+            {
+              "value": "code",
+              "name": "Code"
+            },
+            {
+              "value": "button",
+              "name": "Button"
+            },
+            {
+              "value": "image",
+              "name": "Image"
+            },
+            {
+              "value": "video",
+              "name": "Video"
+            }
+          ]
+        }
+      },
+      "MacroBlockAlign": {
+        "enum": [
+          "left",
+          "center",
+          "right",
+          "justify"
+        ],
+        "type": "string",
+        "description": "The alignment of the block\u0027s text.",
+        "example": "left",
+        "x-ms-enum": {
+          "name": "MacroBlockAlign",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "left",
+              "name": "Left"
+            },
+            {
+              "value": "center",
+              "name": "Center"
+            },
+            {
+              "value": "right",
+              "name": "Right"
+            },
+            {
+              "value": "justify",
+              "name": "Justify"
             }
           ]
         }
@@ -91054,6 +92353,59 @@
             {
               "value": "revised",
               "name": "Revised"
+            }
+          ]
+        }
+      },
+      "MacroActionDataSnoozedUntil": {
+        "enum": [
+          "later_today",
+          "tomorrow",
+          "monday",
+          "next_week",
+          "next_month",
+          "custom_timer",
+          "relative",
+          "hours"
+        ],
+        "type": "string",
+        "description": "When the conversation is snoozed until. \u0060custom_timer\u0060 requires \u0060custom_snoozed_until\u0060. \u0060relative\u0060 takes \u0060selected_days\u0060, \u0060selected_hours\u0060 and \u0060selected_minutes\u0060, and \u0060hours\u0060 takes \u0060selected_hours\u0060; for these two, the total must be between 1 minute and 500 days.",
+        "example": "hours",
+        "x-ms-enum": {
+          "name": "MacroActionDataSnoozedUntil",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "later_today",
+              "name": "LaterToday"
+            },
+            {
+              "value": "tomorrow",
+              "name": "Tomorrow"
+            },
+            {
+              "value": "monday",
+              "name": "Monday"
+            },
+            {
+              "value": "next_week",
+              "name": "NextWeek"
+            },
+            {
+              "value": "next_month",
+              "name": "NextMonth"
+            },
+            {
+              "value": "custom_timer",
+              "name": "CustomTimer"
+            },
+            {
+              "value": "relative",
+              "name": "Relative"
+            },
+            {
+              "value": "hours",
+              "name": "Hours"
             }
           ]
         }

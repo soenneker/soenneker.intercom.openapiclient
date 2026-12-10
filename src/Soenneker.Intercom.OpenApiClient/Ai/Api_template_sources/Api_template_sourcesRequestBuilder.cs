@@ -19,7 +19,7 @@ namespace Soenneker.Intercom.OpenApiClient.Ai.Api_template_sources
     public partial class Api_template_sourcesRequestBuilder : BaseRequestBuilder
     {
         /// <summary>Gets an item from the Soenneker.Intercom.OpenApiClient.ai.api_template_sources.item collection</summary>
-        /// <param name="position">The unique identifier for the API template source, which is given by Intercom.</param>
+        /// <param name="position">The unique identifier for the API template source, given by Intercom.</param>
         /// <returns>A <see cref="global::Soenneker.Intercom.OpenApiClient.Ai.Api_template_sources.Item.Api_template_sourcesItemRequestBuilder"/></returns>
         public global::Soenneker.Intercom.OpenApiClient.Ai.Api_template_sources.Item.Api_template_sourcesItemRequestBuilder this[string position]
         {

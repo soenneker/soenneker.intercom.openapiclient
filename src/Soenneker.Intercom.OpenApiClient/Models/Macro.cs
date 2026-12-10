@@ -18,6 +18,8 @@ namespace Soenneker.Intercom.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("actions") is null) { _explicitNullValueActions = default!; _explicitNullProperties?.Remove("actions"); }
+            else if (parseNode.GetChildNode("actions") is { } nullNodeActions && nullNodeActions.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Actions = null;
             if (parseNode.GetChildNode("available_on") is null) { _explicitNullValueAvailableOn = default!; _explicitNullProperties?.Remove("available_on"); }
             else if (parseNode.GetChildNode("available_on") is { } nullNodeAvailableOn && nullNodeAvailableOn.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AvailableOn = null;
             if (parseNode.GetChildNode("body") is null) { _explicitNullValueBody = default!; _explicitNullProperties?.Remove("body"); }
@@ -40,6 +42,16 @@ namespace Soenneker.Intercom.OpenApiClient.Models
             else if (parseNode.GetChildNode("visible_to_team_ids") is { } nullNodeVisibleToTeamIds && nullNodeVisibleToTeamIds.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) VisibleToTeamIds = null;
         }
 
+        /// <summary>The actions applied to the conversation when a teammate uses the macro.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.Intercom.OpenApiClient.Models.MacroAction>? Actions { get => _explicitNullValueActions; set { _explicitNullValueActions = value; AdditionalData?.Remove("actions"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("actions"); else _explicitNullProperties?.Remove("actions"); } }
+        private List<global::Soenneker.Intercom.OpenApiClient.Models.MacroAction>? _explicitNullValueActions = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.Intercom.OpenApiClient.Models.MacroAction> Actions { get => _explicitNullValueActions; set { _explicitNullValueActions = value; AdditionalData?.Remove("actions"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("actions"); else _explicitNullProperties?.Remove("actions"); } }
+        private List<global::Soenneker.Intercom.OpenApiClient.Models.MacroAction> _explicitNullValueActions = default!;
+#endif
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>Where the macro is available for use.</summary>
@@ -139,8 +151,9 @@ namespace Soenneker.Intercom.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(10)
+            return new Dictionary<string, Action<IParseNode>>(11)
             {
+                { "actions", n => { Actions = n.GetCollectionOfObjectValues<global::Soenneker.Intercom.OpenApiClient.Models.MacroAction>(global::Soenneker.Intercom.OpenApiClient.Models.MacroAction.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "available_on", n => { AvailableOn = n.GetCollectionOfEnumValues<global::Soenneker.Intercom.OpenApiClient.Models.MacroAvailableOnItem>()?.AsList(); } },
                 { "body", n => { Body = n.GetStringValue(); } },
                 { "body_text", n => { BodyText = n.GetStringValue(); } },
@@ -160,6 +173,7 @@ namespace Soenneker.Intercom.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteCollectionOfObjectValues<global::Soenneker.Intercom.OpenApiClient.Models.MacroAction>("actions", Actions);
             writer.WriteCollectionOfEnumValues<global::Soenneker.Intercom.OpenApiClient.Models.MacroAvailableOnItem>("available_on", AvailableOn);
             writer.WriteStringValue("body", Body);
             writer.WriteStringValue("body_text", BodyText);

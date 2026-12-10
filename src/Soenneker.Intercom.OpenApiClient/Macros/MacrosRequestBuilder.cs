@@ -76,6 +76,39 @@ namespace Soenneker.Intercom.OpenApiClient.Macros
             return await RequestAdapter.SendAsync<global::Soenneker.Intercom.OpenApiClient.Models.MacroList>(requestInfo, global::Soenneker.Intercom.OpenApiClient.Models.MacroList.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
+        /// You can create a macro in your workspace, choose who can see it, and add actions that run on the conversation when a teammate uses it.Send the content as either `body` or `blocks`, not both. `body` takes the same HTML that [Retrieve a macro](/docs/references/preview/rest-api/api.intercom.io/macros/getmacro) returns, including `&lt;attribute key=&quot;...&quot; default=&quot;...&quot;/&gt;` placeholders, so you can copy a macro by sending its `body` back unchanged. If the HTML holds content that a macro can&apos;t store as written, such as a horizontal rule, the request fails with an `unsupported_html` error and no macro is created.Images in `body` or `blocks` are copied into Intercom, and the macro uses the copies. Images already hosted by Intercom in your workspace are kept as they are. If an image can&apos;t be downloaded, the request fails with an `unsupported_html` error and no macro is created.The access token must belong to a teammate who can manage and create macros. OAuth tokens must have the `read_write_macros` scope.
+        /// </summary>
+        /// <returns>A <see cref="global::Soenneker.Intercom.OpenApiClient.Models.Macro"/></returns>
+        /// <param name="body">The macro to create. Send either `body` or `blocks`, not both.</param>
+        /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
+        /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Soenneker.Intercom.OpenApiClient.Models.Error">When receiving a 400 status code</exception>
+        /// <exception cref="global::Soenneker.Intercom.OpenApiClient.Models.Error">When receiving a 401 status code</exception>
+        /// <exception cref="global::Soenneker.Intercom.OpenApiClient.Models.Error">When receiving a 403 status code</exception>
+        /// <exception cref="global::Soenneker.Intercom.OpenApiClient.Models.Error">When receiving a 422 status code</exception>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public async Task<global::Soenneker.Intercom.OpenApiClient.Models.Macro?> PostAsync(global::Soenneker.Intercom.OpenApiClient.Models.CreateMacroRequest body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#nullable restore
+#else
+        public async Task<global::Soenneker.Intercom.OpenApiClient.Models.Macro> PostAsync(global::Soenneker.Intercom.OpenApiClient.Models.CreateMacroRequest body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#endif
+            if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
+            var requestInfo = ToPostRequestInformation(body, requestConfiguration);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Soenneker.Intercom.OpenApiClient.Models.Error.CreateFromDiscriminatorValue },
+                { "401", global::Soenneker.Intercom.OpenApiClient.Models.Error.CreateFromDiscriminatorValue },
+                { "403", global::Soenneker.Intercom.OpenApiClient.Models.Error.CreateFromDiscriminatorValue },
+                { "422", global::Soenneker.Intercom.OpenApiClient.Models.Error.CreateFromDiscriminatorValue },
+                { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
+                { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Soenneker.Intercom.OpenApiClient.Models.Macro>(requestInfo, global::Soenneker.Intercom.OpenApiClient.Models.Macro.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+        }
+        /// <summary>
         /// You can fetch a list of all macros (saved replies) in your workspace for use in automating responses.The macros are returned in descending order by updated_at.**Pagination**This endpoint uses cursor-based pagination via the `starting_after` parameter. The cursor is a Base64-encoded JSON array containing `[updated_at, id]` of the last item from the previous page.**Placeholder Transformation**The API transforms Intercom placeholders to a more standard XML-like format:- From: `{{user.name | fallback: &apos;there&apos;}}`- To: `&lt;attribute key=&quot;user.name&quot; default=&quot;there&quot;/&gt;`
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
@@ -92,6 +125,28 @@ namespace Soenneker.Intercom.OpenApiClient.Macros
             var requestInfo = new RequestInformation(Method.GET, UrlTemplate, PathParameters);
             requestInfo.Configure(requestConfiguration);
             requestInfo.Headers.TryAdd("Accept", "application/json");
+            return requestInfo;
+        }
+        /// <summary>
+        /// You can create a macro in your workspace, choose who can see it, and add actions that run on the conversation when a teammate uses it.Send the content as either `body` or `blocks`, not both. `body` takes the same HTML that [Retrieve a macro](/docs/references/preview/rest-api/api.intercom.io/macros/getmacro) returns, including `&lt;attribute key=&quot;...&quot; default=&quot;...&quot;/&gt;` placeholders, so you can copy a macro by sending its `body` back unchanged. If the HTML holds content that a macro can&apos;t store as written, such as a horizontal rule, the request fails with an `unsupported_html` error and no macro is created.Images in `body` or `blocks` are copied into Intercom, and the macro uses the copies. Images already hosted by Intercom in your workspace are kept as they are. If an image can&apos;t be downloaded, the request fails with an `unsupported_html` error and no macro is created.The access token must belong to a teammate who can manage and create macros. OAuth tokens must have the `read_write_macros` scope.
+        /// </summary>
+        /// <returns>A <see cref="RequestInformation"/></returns>
+        /// <param name="body">The macro to create. Send either `body` or `blocks`, not both.</param>
+        /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public RequestInformation ToPostRequestInformation(global::Soenneker.Intercom.OpenApiClient.Models.CreateMacroRequest body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
+        {
+#nullable restore
+#else
+        public RequestInformation ToPostRequestInformation(global::Soenneker.Intercom.OpenApiClient.Models.CreateMacroRequest body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
+        {
+#endif
+            if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
+            var requestInfo = new RequestInformation(Method.POST, UrlTemplate, PathParameters);
+            requestInfo.Configure(requestConfiguration);
+            requestInfo.Headers.TryAdd("Accept", "application/json");
+            requestInfo.SetContentFromParsable(RequestAdapter, "application/json", body);
             return requestInfo;
         }
         /// <summary>
