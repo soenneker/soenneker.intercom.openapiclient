@@ -131,8 +131,8 @@ namespace Soenneker.Intercom.OpenApiClient.Models
         private string _explicitNullValueLanguageOverride = default!;
 #endif
         /// <summary>(Unix timestamp in seconds) The time when the contact was last seen.</summary>
-        public long? LastSeenAt { get => _explicitNullValueLastSeenAt; set { _explicitNullValueLastSeenAt = value; AdditionalData?.Remove("last_seen_at"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("last_seen_at"); else _explicitNullProperties?.Remove("last_seen_at"); } }
-        private long? _explicitNullValueLastSeenAt = default!;
+        public int? LastSeenAt { get => _explicitNullValueLastSeenAt; set { _explicitNullValueLastSeenAt = value; AdditionalData?.Remove("last_seen_at"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("last_seen_at"); else _explicitNullProperties?.Remove("last_seen_at"); } }
+        private int? _explicitNullValueLastSeenAt = default!;
         /// <summary>The contact&apos;s name.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -174,8 +174,8 @@ namespace Soenneker.Intercom.OpenApiClient.Models
         private string _explicitNullValueRole = default!;
 #endif
         /// <summary>(Unix timestamp in seconds) The time specified for when a contact signed up.</summary>
-        public long? SignedUpAt { get => _explicitNullValueSignedUpAt; set { _explicitNullValueSignedUpAt = value; AdditionalData?.Remove("signed_up_at"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("signed_up_at"); else _explicitNullProperties?.Remove("signed_up_at"); } }
-        private long? _explicitNullValueSignedUpAt = default!;
+        public int? SignedUpAt { get => _explicitNullValueSignedUpAt; set { _explicitNullValueSignedUpAt = value; AdditionalData?.Remove("signed_up_at"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("signed_up_at"); else _explicitNullProperties?.Remove("signed_up_at"); } }
+        private int? _explicitNullValueSignedUpAt = default!;
         /// <summary>Whether the contact has consented to receive SMS messages.</summary>
         public bool? SmsConsent { get => _explicitNullValueSmsConsent; set { _explicitNullValueSmsConsent = value; AdditionalData?.Remove("sms_consent"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sms_consent"); else _explicitNullProperties?.Remove("sms_consent"); } }
         private bool? _explicitNullValueSmsConsent = default!;
@@ -228,12 +228,12 @@ namespace Soenneker.Intercom.OpenApiClient.Models
                 { "external_id", n => { ExternalId = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "language_override", n => { LanguageOverride = n.GetStringValue(); } },
-                { "last_seen_at", n => { LastSeenAt = n.GetLongValue(); } },
+                { "last_seen_at", n => { LastSeenAt = n.GetIntValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "owner_id", n => { OwnerId = n.GetStringValue(); } },
                 { "phone", n => { Phone = n.GetStringValue(); } },
                 { "role", n => { Role = n.GetStringValue(); } },
-                { "signed_up_at", n => { SignedUpAt = n.GetLongValue(); } },
+                { "signed_up_at", n => { SignedUpAt = n.GetIntValue(); } },
                 { "sms_consent", n => { SmsConsent = n.GetBoolValue(); } },
                 { "tags", n => { Tags = n.GetObjectValue<global::Soenneker.Intercom.OpenApiClient.Models.BulkUpdateContactsRequestContactsItemTags>(global::Soenneker.Intercom.OpenApiClient.Models.BulkUpdateContactsRequestContactsItemTags.CreateFromDiscriminatorValue); } },
                 { "unsubscribed_from_emails", n => { UnsubscribedFromEmails = n.GetBoolValue(); } },
@@ -255,12 +255,12 @@ namespace Soenneker.Intercom.OpenApiClient.Models
             writer.WriteStringValue("external_id", ExternalId);
             writer.WriteStringValue("id", Id);
             writer.WriteStringValue("language_override", LanguageOverride);
-            writer.WriteLongValue("last_seen_at", LastSeenAt);
+            writer.WriteIntValue("last_seen_at", LastSeenAt);
             writer.WriteStringValue("name", Name);
             writer.WriteStringValue("owner_id", OwnerId);
             writer.WriteStringValue("phone", Phone);
             writer.WriteStringValue("role", Role);
-            writer.WriteLongValue("signed_up_at", SignedUpAt);
+            writer.WriteIntValue("signed_up_at", SignedUpAt);
             writer.WriteBoolValue("sms_consent", SmsConsent);
             writer.WriteObjectValue<global::Soenneker.Intercom.OpenApiClient.Models.BulkUpdateContactsRequestContactsItemTags>("tags", Tags);
             writer.WriteBoolValue("unsubscribed_from_emails", UnsubscribedFromEmails);

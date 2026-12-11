@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Intercom.OpenApiClient.Models
 {
     /// <summary>
-    /// The statistics of an article.
+    /// The statistics of an article. Returned on the single-article endpoints (retrieve, create, update, and the draft endpoints); the list and search endpoints leave it out.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class ArticleStatistics : IAdditionalDataHolder, IParsable
@@ -60,7 +60,7 @@ namespace Soenneker.Intercom.OpenApiClient.Models
         /// <summary>The type of object - `article_statistics`.</summary>
         public global::Soenneker.Intercom.OpenApiClient.Models.ArticleStatisticsType? Type { get => _explicitNullValueType; set { _explicitNullValueType = value; AdditionalData?.Remove("type"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("type"); else _explicitNullProperties?.Remove("type"); } }
         private global::Soenneker.Intercom.OpenApiClient.Models.ArticleStatisticsType? _explicitNullValueType = default!;
-        /// <summary>The number of total views the article has received.</summary>
+        /// <summary>The number of views the article has received, as a single total rather than per period.</summary>
         public int? Views { get => _explicitNullValueViews; set { _explicitNullValueViews = value; AdditionalData?.Remove("views"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("views"); else _explicitNullProperties?.Remove("views"); } }
         private int? _explicitNullValueViews = default!;
         /// <summary>

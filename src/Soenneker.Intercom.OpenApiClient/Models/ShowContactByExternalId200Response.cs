@@ -392,8 +392,8 @@ namespace Soenneker.Intercom.OpenApiClient.Models
         public long? LastRepliedAt { get => _explicitNullValueLastRepliedAt; set { _explicitNullValueLastRepliedAt = value; AdditionalData?.Remove("last_replied_at"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("last_replied_at"); else _explicitNullProperties?.Remove("last_replied_at"); } }
         private long? _explicitNullValueLastRepliedAt = default!;
         /// <summary>(Unix timestamp in seconds) The time when the contact was last seen (either where the Intercom Messenger was installed or when specified manually).</summary>
-        public long? LastSeenAt { get => _explicitNullValueLastSeenAt; set { _explicitNullValueLastSeenAt = value; AdditionalData?.Remove("last_seen_at"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("last_seen_at"); else _explicitNullProperties?.Remove("last_seen_at"); } }
-        private long? _explicitNullValueLastSeenAt = default!;
+        public int? LastSeenAt { get => _explicitNullValueLastSeenAt; set { _explicitNullValueLastSeenAt = value; AdditionalData?.Remove("last_seen_at"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("last_seen_at"); else _explicitNullProperties?.Remove("last_seen_at"); } }
+        private int? _explicitNullValueLastSeenAt = default!;
         /// <summary>An object containing location meta data about a Intercom contact.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -508,8 +508,8 @@ namespace Soenneker.Intercom.OpenApiClient.Models
         private string _explicitNullValueRole = default!;
 #endif
         /// <summary>(Unix timestamp in seconds) The time specified for when a contact signed up.</summary>
-        public long? SignedUpAt { get => _explicitNullValueSignedUpAt; set { _explicitNullValueSignedUpAt = value; AdditionalData?.Remove("signed_up_at"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("signed_up_at"); else _explicitNullProperties?.Remove("signed_up_at"); } }
-        private long? _explicitNullValueSignedUpAt = default!;
+        public int? SignedUpAt { get => _explicitNullValueSignedUpAt; set { _explicitNullValueSignedUpAt = value; AdditionalData?.Remove("signed_up_at"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("signed_up_at"); else _explicitNullProperties?.Remove("signed_up_at"); } }
+        private int? _explicitNullValueSignedUpAt = default!;
         /// <summary>Whether the contact has consented to receive SMS messages.</summary>
         public bool? SmsConsent { get => _explicitNullValueSmsConsent; set { _explicitNullValueSmsConsent = value; AdditionalData?.Remove("sms_consent"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sms_consent"); else _explicitNullProperties?.Remove("sms_consent"); } }
         private bool? _explicitNullValueSmsConsent = default!;
@@ -679,7 +679,7 @@ namespace Soenneker.Intercom.OpenApiClient.Models
                 { "last_email_clicked_at", n => { LastEmailClickedAt = n.GetLongValue(); } },
                 { "last_email_opened_at", n => { LastEmailOpenedAt = n.GetLongValue(); } },
                 { "last_replied_at", n => { LastRepliedAt = n.GetLongValue(); } },
-                { "last_seen_at", n => { LastSeenAt = n.GetLongValue(); } },
+                { "last_seen_at", n => { LastSeenAt = n.GetIntValue(); } },
                 { "location", n => { Location = n.GetObjectValue<global::Soenneker.Intercom.OpenApiClient.Models.ContactLocation>(global::Soenneker.Intercom.OpenApiClient.Models.ContactLocation.CreateFromDiscriminatorValue); } },
                 { "marked_email_as_spam", n => { MarkedEmailAsSpam = n.GetBoolValue(); } },
                 { "merge_history", n => { MergeHistory = n.GetCollectionOfObjectValues<global::Soenneker.Intercom.OpenApiClient.Models.MergeHistoryItem>(global::Soenneker.Intercom.OpenApiClient.Models.MergeHistoryItem.CreateFromDiscriminatorValue)?.AsList(); } },
@@ -692,7 +692,7 @@ namespace Soenneker.Intercom.OpenApiClient.Models
                 { "phone", n => { Phone = n.GetStringValue(); } },
                 { "referrer", n => { Referrer = n.GetStringValue(); } },
                 { "role", n => { Role = n.GetStringValue(); } },
-                { "signed_up_at", n => { SignedUpAt = n.GetLongValue(); } },
+                { "signed_up_at", n => { SignedUpAt = n.GetIntValue(); } },
                 { "sms_consent", n => { SmsConsent = n.GetBoolValue(); } },
                 { "social_profiles", n => { SocialProfiles = n.GetObjectValue<global::Soenneker.Intercom.OpenApiClient.Models.ContactSocialProfiles>(global::Soenneker.Intercom.OpenApiClient.Models.ContactSocialProfiles.CreateFromDiscriminatorValue); } },
                 { "tags", n => { Tags = n.GetObjectValue<global::Soenneker.Intercom.OpenApiClient.Models.ContactTags>(global::Soenneker.Intercom.OpenApiClient.Models.ContactTags.CreateFromDiscriminatorValue); } },
@@ -748,7 +748,7 @@ namespace Soenneker.Intercom.OpenApiClient.Models
             writer.WriteLongValue("last_email_clicked_at", LastEmailClickedAt);
             writer.WriteLongValue("last_email_opened_at", LastEmailOpenedAt);
             writer.WriteLongValue("last_replied_at", LastRepliedAt);
-            writer.WriteLongValue("last_seen_at", LastSeenAt);
+            writer.WriteIntValue("last_seen_at", LastSeenAt);
             writer.WriteObjectValue<global::Soenneker.Intercom.OpenApiClient.Models.ContactLocation>("location", Location);
             writer.WriteBoolValue("marked_email_as_spam", MarkedEmailAsSpam);
             writer.WriteCollectionOfObjectValues<global::Soenneker.Intercom.OpenApiClient.Models.MergeHistoryItem>("merge_history", MergeHistory);
@@ -761,7 +761,7 @@ namespace Soenneker.Intercom.OpenApiClient.Models
             writer.WriteStringValue("phone", Phone);
             writer.WriteStringValue("referrer", Referrer);
             writer.WriteStringValue("role", Role);
-            writer.WriteLongValue("signed_up_at", SignedUpAt);
+            writer.WriteIntValue("signed_up_at", SignedUpAt);
             writer.WriteBoolValue("sms_consent", SmsConsent);
             writer.WriteObjectValue<global::Soenneker.Intercom.OpenApiClient.Models.ContactSocialProfiles>("social_profiles", SocialProfiles);
             writer.WriteObjectValue<global::Soenneker.Intercom.OpenApiClient.Models.ContactTags>("tags", Tags);

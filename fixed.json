@@ -59692,7 +59692,7 @@
           },
           "views": {
             "type": "integer",
-            "description": "The number of total views the article has received.",
+            "description": "The number of views the article has received, as a single total rather than per period.",
             "example": 10
           },
           "conversations": {
@@ -59743,7 +59743,7 @@
             "example": 80
           }
         },
-        "description": "The statistics of an article.",
+        "description": "The statistics of an article. Returned on the single-article endpoints (retrieve, create, update, and the draft endpoints); the list and search endpoints leave it out.",
         "nullable": true
       },
       "ArticleTranslatedContent": {
@@ -61298,18 +61298,14 @@
           "signed_up_at": {
             "type": "integer",
             "description": "(Unix timestamp in seconds) The time specified for when a contact signed up.",
-            "format": "int64",
             "nullable": true,
-            "example": 1571672154,
-            "x-client-original-format": "date-time"
+            "example": 1571672154
           },
           "last_seen_at": {
             "type": "integer",
             "description": "(Unix timestamp in seconds) The time when the contact was last seen (either where the Intercom Messenger was installed or when specified manually).",
-            "format": "int64",
             "nullable": true,
-            "example": 1571672154,
-            "x-client-original-format": "date-time"
+            "example": 1571672154
           },
           "last_replied_at": {
             "type": "integer",
@@ -65260,18 +65256,14 @@
           "signed_up_at": {
             "type": "integer",
             "description": "(Unix timestamp in seconds) The time specified for when a contact signed up.",
-            "format": "int64",
             "nullable": true,
-            "example": 1571672154,
-            "x-client-original-format": "date-time"
+            "example": 1571672154
           },
           "last_seen_at": {
             "type": "integer",
             "description": "(Unix timestamp in seconds) The time when the contact was last seen (either where the Intercom Messenger was installed or when specified manually).",
-            "format": "int64",
             "nullable": true,
-            "example": 1571672154,
-            "x-client-original-format": "date-time"
+            "example": 1571672154
           },
           "owner_id": {
             "type": "string",
@@ -65555,7 +65547,7 @@
           "created_at_before": {
             "type": "integer",
             "description": "The end date that you request data for. It must be formatted as a unix timestamp.",
-            "example": 1527811200
+            "example": 1530316800
           }
         },
         "description": "Request for creating a data export"
@@ -76249,18 +76241,14 @@
           "signed_up_at": {
             "type": "integer",
             "description": "(Unix timestamp in seconds) The time specified for when a contact signed up.",
-            "format": "int64",
             "nullable": true,
-            "example": 1571672154,
-            "x-client-original-format": "date-time"
+            "example": 1571672154
           },
           "last_seen_at": {
             "type": "integer",
             "description": "(Unix timestamp in seconds) The time when the contact was last seen.",
-            "format": "int64",
             "nullable": true,
-            "example": 1571672154,
-            "x-client-original-format": "date-time"
+            "example": 1571672154
           },
           "sms_consent": {
             "type": "boolean",
@@ -80170,18 +80158,14 @@
           "signed_up_at": {
             "type": "integer",
             "description": "(Unix timestamp in seconds) The time specified for when a contact signed up.",
-            "format": "int64",
             "nullable": true,
-            "example": 1571672154,
-            "x-client-original-format": "date-time"
+            "example": 1571672154
           },
           "last_seen_at": {
             "type": "integer",
             "description": "(Unix timestamp in seconds) The time when the contact was last seen (either where the Intercom Messenger was installed or when specified manually).",
-            "format": "int64",
             "nullable": true,
-            "example": 1571672154,
-            "x-client-original-format": "date-time"
+            "example": 1571672154
           },
           "owner_id": {
             "type": "string",
@@ -80329,18 +80313,14 @@
           "signed_up_at": {
             "type": "integer",
             "description": "(Unix timestamp in seconds) The time specified for when a contact signed up.",
-            "format": "int64",
             "nullable": true,
-            "example": 1571672154,
-            "x-client-original-format": "date-time"
+            "example": 1571672154
           },
           "last_seen_at": {
             "type": "integer",
             "description": "(Unix timestamp in seconds) The time when the contact was last seen (either where the Intercom Messenger was installed or when specified manually).",
-            "format": "int64",
             "nullable": true,
-            "example": 1571672154,
-            "x-client-original-format": "date-time"
+            "example": 1571672154
           },
           "last_replied_at": {
             "type": "integer",
@@ -80679,18 +80659,14 @@
           "signed_up_at": {
             "type": "integer",
             "description": "(Unix timestamp in seconds) The time specified for when a contact signed up.",
-            "format": "int64",
             "nullable": true,
-            "example": 1571672154,
-            "x-client-original-format": "date-time"
+            "example": 1571672154
           },
           "last_seen_at": {
             "type": "integer",
             "description": "(Unix timestamp in seconds) The time when the contact was last seen (either where the Intercom Messenger was installed or when specified manually).",
-            "format": "int64",
             "nullable": true,
-            "example": 1571672154,
-            "x-client-original-format": "date-time"
+            "example": 1571672154
           },
           "last_replied_at": {
             "type": "integer",
@@ -81029,18 +81005,14 @@
           "signed_up_at": {
             "type": "integer",
             "description": "(Unix timestamp in seconds) The time specified for when a contact signed up.",
-            "format": "int64",
             "nullable": true,
-            "example": 1571672154,
-            "x-client-original-format": "date-time"
+            "example": 1571672154
           },
           "last_seen_at": {
             "type": "integer",
             "description": "(Unix timestamp in seconds) The time when the contact was last seen (either where the Intercom Messenger was installed or when specified manually).",
-            "format": "int64",
             "nullable": true,
-            "example": 1571672154,
-            "x-client-original-format": "date-time"
+            "example": 1571672154
           },
           "last_replied_at": {
             "type": "integer",
@@ -81379,18 +81351,14 @@
           "signed_up_at": {
             "type": "integer",
             "description": "(Unix timestamp in seconds) The time specified for when a contact signed up.",
-            "format": "int64",
             "nullable": true,
-            "example": 1571672154,
-            "x-client-original-format": "date-time"
+            "example": 1571672154
           },
           "last_seen_at": {
             "type": "integer",
             "description": "(Unix timestamp in seconds) The time when the contact was last seen (either where the Intercom Messenger was installed or when specified manually).",
-            "format": "int64",
             "nullable": true,
-            "example": 1571672154,
-            "x-client-original-format": "date-time"
+            "example": 1571672154
           },
           "last_replied_at": {
             "type": "integer",
@@ -81729,18 +81697,14 @@
           "signed_up_at": {
             "type": "integer",
             "description": "(Unix timestamp in seconds) The time specified for when a contact signed up.",
-            "format": "int64",
             "nullable": true,
-            "example": 1571672154,
-            "x-client-original-format": "date-time"
+            "example": 1571672154
           },
           "last_seen_at": {
             "type": "integer",
             "description": "(Unix timestamp in seconds) The time when the contact was last seen (either where the Intercom Messenger was installed or when specified manually).",
-            "format": "int64",
             "nullable": true,
-            "example": 1571672154,
-            "x-client-original-format": "date-time"
+            "example": 1571672154
           },
           "last_replied_at": {
             "type": "integer",
@@ -98228,18 +98192,14 @@
         "signed_up_at": {
           "type": "integer",
           "description": "(Unix timestamp in seconds) The time specified for when a contact signed up.",
-          "format": "int64",
           "nullable": true,
-          "example": 1571672154,
-          "x-client-original-format": "date-time"
+          "example": 1571672154
         },
         "last_seen_at": {
           "type": "integer",
           "description": "(Unix timestamp in seconds) The time when the contact was last seen (either where the Intercom Messenger was installed or when specified manually).",
-          "format": "int64",
           "nullable": true,
-          "example": 1571672154,
-          "x-client-original-format": "date-time"
+          "example": 1571672154
         },
         "owner_id": {
           "type": "string",
