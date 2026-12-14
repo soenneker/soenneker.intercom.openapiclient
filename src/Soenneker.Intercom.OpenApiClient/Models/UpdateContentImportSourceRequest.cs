@@ -28,6 +28,8 @@ namespace Soenneker.Intercom.OpenApiClient.Models
             else if (parseNode.GetChildNode("sync_behavior") is { } nullNodeSyncBehavior && nullNodeSyncBehavior.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SyncBehavior = null;
             if (parseNode.GetChildNode("url") is null) { _explicitNullValueUrl = default!; _explicitNullProperties?.Remove("url"); }
             else if (parseNode.GetChildNode("url") is { } nullNodeUrl && nullNodeUrl.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Url = null;
+            if (parseNode.GetChildNode("website_settings") is null) { _explicitNullValueWebsiteSettings = default!; _explicitNullProperties?.Remove("website_settings"); }
+            else if (parseNode.GetChildNode("website_settings") is { } nullNodeWebsiteSettings && nullNodeWebsiteSettings.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) WebsiteSettings = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
@@ -61,6 +63,16 @@ namespace Soenneker.Intercom.OpenApiClient.Models
         public string Url { get => _explicitNullValueUrl; set { _explicitNullValueUrl = value; AdditionalData?.Remove("url"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("url"); else _explicitNullProperties?.Remove("url"); } }
         private string _explicitNullValueUrl = default!;
 #endif
+        /// <summary>How Fin crawls a website source. Sources with sync_behavior `api` have no crawl settings. When updating, send only the settings to change.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Intercom.OpenApiClient.Models.ContentImportSourceWebsiteSettings? WebsiteSettings { get => _explicitNullValueWebsiteSettings; set { _explicitNullValueWebsiteSettings = value; AdditionalData?.Remove("website_settings"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("website_settings"); else _explicitNullProperties?.Remove("website_settings"); } }
+        private global::Soenneker.Intercom.OpenApiClient.Models.ContentImportSourceWebsiteSettings? _explicitNullValueWebsiteSettings = default!;
+#nullable restore
+#else
+        public global::Soenneker.Intercom.OpenApiClient.Models.ContentImportSourceWebsiteSettings WebsiteSettings { get => _explicitNullValueWebsiteSettings; set { _explicitNullValueWebsiteSettings = value; AdditionalData?.Remove("website_settings"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("website_settings"); else _explicitNullProperties?.Remove("website_settings"); } }
+        private global::Soenneker.Intercom.OpenApiClient.Models.ContentImportSourceWebsiteSettings _explicitNullValueWebsiteSettings = default!;
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Intercom.OpenApiClient.Models.UpdateContentImportSourceRequest"/> and sets the default values.
         /// </summary>
@@ -85,13 +97,14 @@ namespace Soenneker.Intercom.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(5)
+            return new Dictionary<string, Action<IParseNode>>(6)
             {
                 { "apply_audience_to_existing_content", n => { ApplyAudienceToExistingContent = n.GetBoolValue(); } },
                 { "audience_ids", n => { AudienceIds = n.GetObjectValue<global::Soenneker.Intercom.OpenApiClient.Models.UpdateContentImportSourceRequestAudienceIds>(global::Soenneker.Intercom.OpenApiClient.Models.UpdateContentImportSourceRequestAudienceIds.CreateFromDiscriminatorValue); } },
                 { "status", n => { var parsed = n.GetEnumValue<global::Soenneker.Intercom.OpenApiClient.Models.UpdateContentImportSourceRequestStatus>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueStatus = default; _explicitNullProperties?.Remove("status"); AdditionalData["status"] = unknown; } else { Status = parsed; AdditionalData.Remove("status"); } } },
                 { "sync_behavior", n => { var parsed = n.GetEnumValue<global::Soenneker.Intercom.OpenApiClient.Models.UpdateContentImportSourceRequestSyncBehavior>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueSyncBehavior = default; _explicitNullProperties?.Remove("sync_behavior"); AdditionalData["sync_behavior"] = unknown; } else { SyncBehavior = parsed; AdditionalData.Remove("sync_behavior"); } } },
                 { "url", n => { Url = n.GetStringValue(); } },
+                { "website_settings", n => { WebsiteSettings = n.GetObjectValue<global::Soenneker.Intercom.OpenApiClient.Models.ContentImportSourceWebsiteSettings>(global::Soenneker.Intercom.OpenApiClient.Models.ContentImportSourceWebsiteSettings.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -106,6 +119,7 @@ namespace Soenneker.Intercom.OpenApiClient.Models
             writer.WriteEnumValue<global::Soenneker.Intercom.OpenApiClient.Models.UpdateContentImportSourceRequestStatus>("status", Status);
             writer.WriteEnumValue<global::Soenneker.Intercom.OpenApiClient.Models.UpdateContentImportSourceRequestSyncBehavior>("sync_behavior", SyncBehavior);
             writer.WriteStringValue("url", Url);
+            writer.WriteObjectValue<global::Soenneker.Intercom.OpenApiClient.Models.ContentImportSourceWebsiteSettings>("website_settings", WebsiteSettings);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

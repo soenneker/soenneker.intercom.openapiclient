@@ -26,6 +26,10 @@ namespace Soenneker.Intercom.OpenApiClient.Models
             else if (parseNode.GetChildNode("id") is { } nullNodeId && nullNodeId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Id = null;
             if (parseNode.GetChildNode("last_synced_at") is null) { _explicitNullValueLastSyncedAt = default!; _explicitNullProperties?.Remove("last_synced_at"); }
             else if (parseNode.GetChildNode("last_synced_at") is { } nullNodeLastSyncedAt && nullNodeLastSyncedAt.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LastSyncedAt = null;
+            if (parseNode.GetChildNode("latest_sync") is null) { _explicitNullValueLatestSync = default!; _explicitNullProperties?.Remove("latest_sync"); }
+            else if (parseNode.GetChildNode("latest_sync") is { } nullNodeLatestSync && nullNodeLatestSync.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LatestSync = null;
+            if (parseNode.GetChildNode("page_count") is null) { _explicitNullValuePageCount = default!; _explicitNullProperties?.Remove("page_count"); }
+            else if (parseNode.GetChildNode("page_count") is { } nullNodePageCount && nullNodePageCount.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PageCount = null;
             if (parseNode.GetChildNode("status") is null) { _explicitNullValueStatus = default!; _explicitNullProperties?.Remove("status"); }
             else if (parseNode.GetChildNode("status") is { } nullNodeStatus && nullNodeStatus.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Status = null;
             if (parseNode.GetChildNode("sync_behavior") is null) { _explicitNullValueSyncBehavior = default!; _explicitNullProperties?.Remove("sync_behavior"); }
@@ -36,6 +40,8 @@ namespace Soenneker.Intercom.OpenApiClient.Models
             else if (parseNode.GetChildNode("updated_at") is { } nullNodeUpdatedAt && nullNodeUpdatedAt.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) UpdatedAt = null;
             if (parseNode.GetChildNode("url") is null) { _explicitNullValueUrl = default!; _explicitNullProperties?.Remove("url"); }
             else if (parseNode.GetChildNode("url") is { } nullNodeUrl && nullNodeUrl.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Url = null;
+            if (parseNode.GetChildNode("website_settings") is null) { _explicitNullValueWebsiteSettings = default!; _explicitNullProperties?.Remove("website_settings"); }
+            else if (parseNode.GetChildNode("website_settings") is { } nullNodeWebsiteSettings && nullNodeWebsiteSettings.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) WebsiteSettings = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
@@ -59,6 +65,19 @@ namespace Soenneker.Intercom.OpenApiClient.Models
         /// <summary>The time when the content import source was last synced.</summary>
         public long? LastSyncedAt { get => _explicitNullValueLastSyncedAt; set { _explicitNullValueLastSyncedAt = value; AdditionalData?.Remove("last_synced_at"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("last_synced_at"); else _explicitNullProperties?.Remove("last_synced_at"); } }
         private long? _explicitNullValueLastSyncedAt = default!;
+        /// <summary>The most recent sync of a website source. Only returned when retrieving a single source, and left out until the source has synced.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Intercom.OpenApiClient.Models.ContentImportSourceLatestSync? LatestSync { get => _explicitNullValueLatestSync; set { _explicitNullValueLatestSync = value; AdditionalData?.Remove("latest_sync"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("latest_sync"); else _explicitNullProperties?.Remove("latest_sync"); } }
+        private global::Soenneker.Intercom.OpenApiClient.Models.ContentImportSourceLatestSync? _explicitNullValueLatestSync = default!;
+#nullable restore
+#else
+        public global::Soenneker.Intercom.OpenApiClient.Models.ContentImportSourceLatestSync LatestSync { get => _explicitNullValueLatestSync; set { _explicitNullValueLatestSync = value; AdditionalData?.Remove("latest_sync"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("latest_sync"); else _explicitNullProperties?.Remove("latest_sync"); } }
+        private global::Soenneker.Intercom.OpenApiClient.Models.ContentImportSourceLatestSync _explicitNullValueLatestSync = default!;
+#endif
+        /// <summary>The number of pages imported from this source. Only returned when retrieving a single source.</summary>
+        public int? PageCount { get => _explicitNullValuePageCount; set { _explicitNullValuePageCount = value; AdditionalData?.Remove("page_count"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("page_count"); else _explicitNullProperties?.Remove("page_count"); } }
+        private int? _explicitNullValuePageCount = default!;
         /// <summary>The status of the content import source. A source that is being deleted has the status `deletion_in_progress`.</summary>
         public global::Soenneker.Intercom.OpenApiClient.Models.ContentImportSourceStatus? Status { get => _explicitNullValueStatus; set { _explicitNullValueStatus = value; AdditionalData?.Remove("status"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("status"); else _explicitNullProperties?.Remove("status"); } }
         private global::Soenneker.Intercom.OpenApiClient.Models.ContentImportSourceStatus? _explicitNullValueStatus = default!;
@@ -80,6 +99,16 @@ namespace Soenneker.Intercom.OpenApiClient.Models
 #else
         public string Url { get => _explicitNullValueUrl; set { _explicitNullValueUrl = value; AdditionalData?.Remove("url"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("url"); else _explicitNullProperties?.Remove("url"); } }
         private string _explicitNullValueUrl = default!;
+#endif
+        /// <summary>How Fin crawls a website source. Sources with sync_behavior `api` have no crawl settings. When updating, send only the settings to change.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Intercom.OpenApiClient.Models.ContentImportSourceWebsiteSettings? WebsiteSettings { get => _explicitNullValueWebsiteSettings; set { _explicitNullValueWebsiteSettings = value; AdditionalData?.Remove("website_settings"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("website_settings"); else _explicitNullProperties?.Remove("website_settings"); } }
+        private global::Soenneker.Intercom.OpenApiClient.Models.ContentImportSourceWebsiteSettings? _explicitNullValueWebsiteSettings = default!;
+#nullable restore
+#else
+        public global::Soenneker.Intercom.OpenApiClient.Models.ContentImportSourceWebsiteSettings WebsiteSettings { get => _explicitNullValueWebsiteSettings; set { _explicitNullValueWebsiteSettings = value; AdditionalData?.Remove("website_settings"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("website_settings"); else _explicitNullProperties?.Remove("website_settings"); } }
+        private global::Soenneker.Intercom.OpenApiClient.Models.ContentImportSourceWebsiteSettings _explicitNullValueWebsiteSettings = default!;
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Intercom.OpenApiClient.Models.ContentImportSource"/> and sets the default values.
@@ -104,17 +133,20 @@ namespace Soenneker.Intercom.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(9)
+            return new Dictionary<string, Action<IParseNode>>(12)
             {
                 { "audience_ids", n => { AudienceIds = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
                 { "created_at", n => { CreatedAt = n.GetLongValue(); } },
                 { "id", n => { Id = n.GetIntValue(); } },
                 { "last_synced_at", n => { LastSyncedAt = n.GetLongValue(); } },
+                { "latest_sync", n => { LatestSync = n.GetObjectValue<global::Soenneker.Intercom.OpenApiClient.Models.ContentImportSourceLatestSync>(global::Soenneker.Intercom.OpenApiClient.Models.ContentImportSourceLatestSync.CreateFromDiscriminatorValue); } },
+                { "page_count", n => { PageCount = n.GetIntValue(); } },
                 { "status", n => { var parsed = n.GetEnumValue<global::Soenneker.Intercom.OpenApiClient.Models.ContentImportSourceStatus>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueStatus = default; _explicitNullProperties?.Remove("status"); AdditionalData["status"] = unknown; } else { Status = parsed; AdditionalData.Remove("status"); } } },
                 { "sync_behavior", n => { var parsed = n.GetEnumValue<global::Soenneker.Intercom.OpenApiClient.Models.ContentImportSourceSyncBehavior>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueSyncBehavior = default; _explicitNullProperties?.Remove("sync_behavior"); AdditionalData["sync_behavior"] = unknown; } else { SyncBehavior = parsed; AdditionalData.Remove("sync_behavior"); } } },
                 { "type", n => { var parsed = n.GetEnumValue<global::Soenneker.Intercom.OpenApiClient.Models.ContentImportSourceType>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueType = default; _explicitNullProperties?.Remove("type"); AdditionalData["type"] = unknown; } else { Type = parsed; AdditionalData.Remove("type"); } } },
                 { "updated_at", n => { UpdatedAt = n.GetLongValue(); } },
                 { "url", n => { Url = n.GetStringValue(); } },
+                { "website_settings", n => { WebsiteSettings = n.GetObjectValue<global::Soenneker.Intercom.OpenApiClient.Models.ContentImportSourceWebsiteSettings>(global::Soenneker.Intercom.OpenApiClient.Models.ContentImportSourceWebsiteSettings.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -128,11 +160,14 @@ namespace Soenneker.Intercom.OpenApiClient.Models
             writer.WriteLongValue("created_at", CreatedAt);
             writer.WriteIntValue("id", Id);
             writer.WriteLongValue("last_synced_at", LastSyncedAt);
+            writer.WriteObjectValue<global::Soenneker.Intercom.OpenApiClient.Models.ContentImportSourceLatestSync>("latest_sync", LatestSync);
+            writer.WriteIntValue("page_count", PageCount);
             writer.WriteEnumValue<global::Soenneker.Intercom.OpenApiClient.Models.ContentImportSourceStatus>("status", Status);
             writer.WriteEnumValue<global::Soenneker.Intercom.OpenApiClient.Models.ContentImportSourceSyncBehavior>("sync_behavior", SyncBehavior);
             writer.WriteEnumValue<global::Soenneker.Intercom.OpenApiClient.Models.ContentImportSourceType>("type", Type);
             writer.WriteLongValue("updated_at", UpdatedAt);
             writer.WriteStringValue("url", Url);
+            writer.WriteObjectValue<global::Soenneker.Intercom.OpenApiClient.Models.ContentImportSourceWebsiteSettings>("website_settings", WebsiteSettings);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

@@ -4258,10 +4258,26 @@
                       "last_synced_at": 1734537265,
                       "status": "active",
                       "url": "https://support.example.com/us/5",
-                      "sync_behavior": "api",
+                      "sync_behavior": "automatic",
                       "created_at": 1734537265,
                       "updated_at": 1734537265,
-                      "audience_ids": []
+                      "audience_ids": [],
+                      "website_settings": {
+                        "proxy_type": "gb_proxy",
+                        "crawler_type": "cheerio",
+                        "exclude_url_globs": [
+                          "https://support.example.com/us/blog/**"
+                        ],
+                        "remove_element_css_selectors": [],
+                        "exclude_query_params": true,
+                        "respect_robots_txt": false
+                      },
+                      "latest_sync": {
+                        "status": "completed",
+                        "started_at": 1734537265,
+                        "finished_at": 1734537865
+                      },
+                      "page_count": 142
                     }
                   }
                 }
@@ -4358,6 +4374,20 @@
                   "value": {
                     "sync_behavior": "api",
                     "url": "https://www.example.com"
+                  }
+                },
+                "Update crawl settings": {
+                  "summary": "Update a website source\u0027s crawl settings",
+                  "value": {
+                    "sync_behavior": "automatic",
+                    "url": "https://support.example.com/us/5",
+                    "website_settings": {
+                      "proxy_type": "gb_proxy",
+                      "exclude_url_globs": [
+                        "https://support.example.com/us/blog/**"
+                      ],
+                      "remove_element_css_selectors": []
+                    }
                   }
                 }
               }
@@ -4511,6 +4541,195 @@
           }
         }
       ]
+    },
+    "/ai/content_import_sources/{id}/sync": {
+      "post": {
+        "tags": [
+          "AI Content"
+        ],
+        "summary": "Sync a content import source",
+        "description": "Start a full resync of a website source, as the Re-sync button in the Knowledge Hub does. The sync runs in the background: retrieve the source to follow its \u0060latest_sync\u0060 and \u0060page_count\u0060.\n\nThe caller needs permission to manage knowledge base content. OAuth tokens must have the \u0060read_write_ai_content\u0060 scope.\n",
+        "operationId": "SyncContentImportSource",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "The unique identifier for the content import source which is given by Intercom.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Intercom-Version",
+            "in": "header",
+            "schema": {
+              "$ref": "#/components/schemas/IntercomVersion"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "The sync has started",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContentImportSource"
+                },
+                "examples": {
+                  "successful": {
+                    "value": {
+                      "id": 38,
+                      "type": "content_import_source",
+                      "last_synced_at": 1734537265,
+                      "status": "active",
+                      "url": "https://support.example.com/us/5",
+                      "sync_behavior": "automatic",
+                      "created_at": 1734537265,
+                      "updated_at": 1734537265,
+                      "audience_ids": []
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "Unauthorized": {
+                    "value": {
+                      "type": "error.list",
+                      "request_id": "7c1e4b92-3a5d-4f08-b6e2-d9a0c3f81e47",
+                      "errors": [
+                        {
+                          "code": "unauthorized",
+                          "message": "Access Token Invalid"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Content import source not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "Content import source not found": {
+                    "value": {
+                      "type": "error.list",
+                      "request_id": "2f8a6d13-5b7c-4e49-b0d2-9e1c4a7f3b58",
+                      "errors": [
+                        {
+                          "code": "not_found",
+                          "message": "Resource Not Found"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The source can\u0027t be synced now",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "API source": {
+                    "value": {
+                      "type": "error.list",
+                      "request_id": "0b9d6e21-48f3-4c7a-a5e8-1f2c7d3b9a60",
+                      "errors": [
+                        {
+                          "code": "conflict",
+                          "message": "Sources with sync_behavior api are not crawled, so they can\u0027t be synced"
+                        }
+                      ]
+                    }
+                  },
+                  "Sync in progress": {
+                    "value": {
+                      "type": "error.list",
+                      "request_id": "8a4f2d71-6c3e-4b95-9d10-e7b5a2c4f839",
+                      "errors": [
+                        {
+                          "code": "conflict",
+                          "message": "An import is already in progress for this source. Please try again later."
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "The sync could not be started",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "Sync not started": {
+                    "value": {
+                      "type": "error.list",
+                      "request_id": "5e2a8c47-91d6-4b3f-8a07-c4f1e9d2b386",
+                      "errors": [
+                        {
+                          "code": "sync_not_started",
+                          "message": "Maximum number of concurrent import jobs reached"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "The sync has started",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContentImportSource"
+                },
+                "examples": {
+                  "successful": {
+                    "value": {
+                      "id": 38,
+                      "type": "content_import_source",
+                      "last_synced_at": 1734537265,
+                      "status": "active",
+                      "url": "https://support.example.com/us/5",
+                      "sync_behavior": "automatic",
+                      "created_at": 1734537265,
+                      "updated_at": 1734537265,
+                      "audience_ids": []
+                    }
+                  }
+                }
+              }
+            },
+            "x-client-success-response-status": "202"
+          }
+        }
+      }
     },
     "/ai/external_pages": {
       "get": {
@@ -62599,9 +62818,72 @@
             "example": [
               5678
             ]
+          },
+          "website_settings": {
+            "$ref": "#/components/schemas/ContentImportSourceWebsiteSettings"
+          },
+          "latest_sync": {
+            "$ref": "#/components/schemas/ContentImportSourceLatestSync"
+          },
+          "page_count": {
+            "type": "integer",
+            "description": "The number of pages imported from this source. Only returned when retrieving a single source.",
+            "example": 142
           }
         },
         "description": "An external source for External Pages that you add to your Fin Content Library.",
+        "x-tags": [
+          "AI Content"
+        ]
+      },
+      "ContentImportSourceWebsiteSettings": {
+        "title": "Content Import Source Website Settings",
+        "type": "object",
+        "properties": {
+          "proxy_type": {
+            "type": "string",
+            "description": "The proxy region the crawler uses. When updating, one of: \u0060us_proxy\u0060, \u0060us_static_proxy\u0060, \u0060de_proxy\u0060, \u0060fr_proxy\u0060, \u0060gb_proxy\u0060, \u0060cz_proxy\u0060, \u0060hu_proxy\u0060, \u0060eu_static_proxy\u0060, \u0060au_static_proxy\u0060.",
+            "nullable": true,
+            "example": "gb_proxy"
+          },
+          "crawler_type": {
+            "type": "string",
+            "description": "The crawler used to read pages. When updating, one of: \u0060cheerio\u0060, \u0060adaptive\u0060, \u0060auto\u0060.",
+            "nullable": true,
+            "example": "cheerio"
+          },
+          "exclude_url_globs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "URL patterns the crawler skips. Each must be an http or https URL. Send an empty array to clear it.",
+            "example": [
+              "https://help.example.com/blog/**"
+            ]
+          },
+          "remove_element_css_selectors": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "CSS selectors for page elements left out of the imported content. Send an empty array to clear it.",
+            "example": [
+              "#nav"
+            ]
+          },
+          "exclude_query_params": {
+            "type": "boolean",
+            "description": "When true, URLs with a query string are skipped.",
+            "example": true
+          },
+          "respect_robots_txt": {
+            "type": "boolean",
+            "description": "When true, the crawler follows the site\u0027s robots.txt. Not every crawler supports it.",
+            "example": false
+          }
+        },
+        "description": "How Fin crawls a website source. Sources with sync_behavior \u0060api\u0060 have no crawl settings. When updating, send only the settings to change.",
         "x-tags": [
           "AI Content"
         ]
@@ -73761,6 +74043,9 @@
             "description": "When true, the audience will be applied to all existing external pages belonging to this content import source.",
             "default": false,
             "example": false
+          },
+          "website_settings": {
+            "$ref": "#/components/schemas/ContentImportSourceWebsiteSettings"
           }
         },
         "description": "You can modify a Content Import Source of your Fin Content Library."
@@ -76693,6 +76978,29 @@
           }
         },
         "description": "Required when \u0060action\u0060 is \u0060update_tags\u0060. Applies and/or removes existing tags.\nSupply at least one of \u0060add_tag_ids\u0060 / \u0060remove_tag_ids\u0060. At most 100 distinct tag IDs\nmay be supplied across \u0060add_tag_ids\u0060 and \u0060remove_tag_ids\u0060 combined. Tag IDs must\nreference existing, non-archived tags; exceeding the limit or referencing unknown or\narchived IDs is rejected with \u0060parameter_invalid\u0060 (HTTP 422).\n"
+      },
+      "ContentImportSourceLatestSync": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/ContentImportSourceLatestSyncStatus"
+          },
+          "started_at": {
+            "type": "integer",
+            "description": "The time when the sync started.",
+            "format": "int64",
+            "example": 1672928359,
+            "x-client-original-format": "date-time"
+          },
+          "finished_at": {
+            "type": "integer",
+            "description": "The time when the sync finished. Left out while it runs.",
+            "format": "int64",
+            "example": 1672928610,
+            "x-client-original-format": "date-time"
+          }
+        },
+        "description": "The most recent sync of a website source. Only returned when retrieving a single source, and left out until the source has synced."
       },
       "ContentSearchResponsePages": {
         "type": "object",
@@ -91846,6 +92154,39 @@
             {
               "value": "internal_article",
               "name": "InternalArticle"
+            }
+          ]
+        }
+      },
+      "ContentImportSourceLatestSyncStatus": {
+        "enum": [
+          "in_progress",
+          "completed",
+          "failed",
+          "skipped"
+        ],
+        "type": "string",
+        "description": "The state of the sync.",
+        "example": "completed",
+        "x-ms-enum": {
+          "name": "ContentImportSourceLatestSyncStatus",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "in_progress",
+              "name": "InProgress"
+            },
+            {
+              "value": "completed",
+              "name": "Completed"
+            },
+            {
+              "value": "failed",
+              "name": "Failed"
+            },
+            {
+              "value": "skipped",
+              "name": "Skipped"
             }
           ]
         }

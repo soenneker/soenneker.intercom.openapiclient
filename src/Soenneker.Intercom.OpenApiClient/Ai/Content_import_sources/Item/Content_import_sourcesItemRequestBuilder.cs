@@ -3,6 +3,7 @@
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
+using Soenneker.Intercom.OpenApiClient.Ai.Content_import_sources.Item.Sync;
 using Soenneker.Intercom.OpenApiClient.Models;
 using System.Collections.Generic;
 using System.IO;
@@ -17,6 +18,11 @@ namespace Soenneker.Intercom.OpenApiClient.Ai.Content_import_sources.Item
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class Content_import_sourcesItemRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>The sync property</summary>
+        public global::Soenneker.Intercom.OpenApiClient.Ai.Content_import_sources.Item.Sync.SyncRequestBuilder Sync
+        {
+            get => new global::Soenneker.Intercom.OpenApiClient.Ai.Content_import_sources.Item.Sync.SyncRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Intercom.OpenApiClient.Ai.Content_import_sources.Item.Content_import_sourcesItemRequestBuilder"/> and sets the default values.
         /// </summary>
