@@ -58383,7 +58383,10 @@
               "type": "integer"
             },
             "description": "The primary admin ids for the team",
-            "nullable": true
+            "nullable": true,
+            "example": [
+              493881
+            ]
           },
           "secondary_admin_ids": {
             "type": "array",
@@ -58391,7 +58394,10 @@
               "type": "integer"
             },
             "description": "The secondary admin ids for the team",
-            "nullable": true
+            "nullable": true,
+            "example": [
+              814865
+            ]
           }
         },
         "description": "Admin priority levels for the team",
@@ -58407,7 +58413,10 @@
               "type": "integer"
             },
             "description": "The ids of the teammates to make primary members of the team",
-            "nullable": true
+            "nullable": true,
+            "example": [
+              493881
+            ]
           },
           "secondary_admin_ids": {
             "type": "array",
@@ -58415,7 +58424,10 @@
               "type": "integer"
             },
             "description": "The ids of the teammates to make secondary members of the team",
-            "nullable": true
+            "nullable": true,
+            "example": [
+              493882
+            ]
           }
         },
         "description": "The priority levels to set, naming only the teammates whose level is being set"
@@ -59088,7 +59100,10 @@
               "type": "string"
             },
             "description": "URLs that redirect to this article. Null when the article has no content yet.",
-            "nullable": true
+            "nullable": true,
+            "example": [
+              "/help/old-article-slug"
+            ]
           },
           "parent_ids": {
             "type": "array",
@@ -59107,7 +59122,11 @@
               "type": "integer"
             },
             "description": "The list of audience IDs this article is targeted to for Fin AI Agent. This field is only returned for single-language help centers. For multilingual help centers it appears per locale inside \u0060translated_content\u0060. Empty array means no audience targeting is set.",
-            "nullable": true
+            "nullable": true,
+            "example": [
+              1,
+              2
+            ]
           },
           "default_locale": {
             "type": "string",
@@ -59254,7 +59273,11 @@
               "type": "integer"
             },
             "description": "The list of audience IDs this internal article is targeted to for Fin AI Agent. Empty array means no audience targeting is set.",
-            "nullable": true
+            "nullable": true,
+            "example": [
+              1,
+              2
+            ]
           },
           "ai_chatbot_availability": {
             "type": "boolean",
@@ -59360,7 +59383,11 @@
               "type": "integer"
             },
             "description": "The list of audience IDs this article content is targeted to for Fin AI Agent. On multilingual help centers this field appears per-locale inside \u0060translated_content\u0060. On single-language help centers it appears at the article root level. Empty array means no audience targeting is set.",
-            "nullable": true
+            "nullable": true,
+            "example": [
+              1,
+              2
+            ]
           },
           "ai_chatbot_availability": {
             "type": "boolean",
@@ -59614,7 +59641,10 @@
               "type": "string"
             },
             "description": "URLs that redirect to this article. Null when the article has no content yet.",
-            "nullable": true
+            "nullable": true,
+            "example": [
+              "/help/old-article-slug"
+            ]
           },
           "parent_ids": {
             "type": "array",
@@ -59633,7 +59663,11 @@
               "type": "integer"
             },
             "description": "The list of audience IDs this article is targeted to for Fin AI Agent. This field is only returned for single-language help centers. For multilingual help centers it appears per locale inside \u0060translated_content\u0060. Empty array means no audience targeting is set.",
-            "nullable": true
+            "nullable": true,
+            "example": [
+              1,
+              2
+            ]
           },
           "default_locale": {
             "type": "string",
@@ -59780,7 +59814,11 @@
               "type": "integer"
             },
             "description": "The list of audience IDs this internal article is targeted to for Fin AI Agent. Empty array means no audience targeting is set.",
-            "nullable": true
+            "nullable": true,
+            "example": [
+              1,
+              2
+            ]
           },
           "ai_chatbot_availability": {
             "type": "boolean",
@@ -63127,14 +63165,14 @@
           "chatbot_availability": {
             "type": "integer",
             "description": "Deprecated. Use ai_chatbot_availability instead.",
-            "example": 2,
-            "deprecated": true
+            "deprecated": true,
+            "example": 2
           },
           "copilot_availability": {
             "type": "integer",
             "description": "Deprecated. Use ai_copilot_availability instead.",
-            "example": 2,
-            "deprecated": true
+            "deprecated": true,
+            "example": 2
           },
           "ai_chatbot_availability": {
             "type": "boolean",
@@ -63167,7 +63205,11 @@
               "type": "integer"
             },
             "description": "The list of audience IDs this content snippet is targeted to for Fin AI Agent. Empty array means no audience targeting is set.",
-            "nullable": true
+            "nullable": true,
+            "example": [
+              1,
+              2
+            ]
           }
         },
         "description": "A content snippet is a reusable piece of content for your AI agent and Copilot.",
@@ -63255,7 +63297,11 @@
               "type": "integer"
             },
             "description": "The list of audience IDs to target this content snippet to for Fin AI Agent. Pass an empty array or omit the field for no audience targeting. Unknown audience IDs return a \u0060404\u0060 error with no partial commit.",
-            "nullable": true
+            "nullable": true,
+            "example": [
+              1,
+              2
+            ]
           },
           "ai_chatbot_availability": {
             "type": "boolean",
@@ -63317,7 +63363,11 @@
               "type": "integer"
             },
             "description": "The list of audience IDs to target this content snippet to for Fin AI Agent. Omitting the field leaves existing audience memberships unchanged (PATCH semantics). Pass \u0060[]\u0060 to clear all audience memberships. Unknown audience IDs return a \u0060404\u0060 error with no partial commit.",
-            "nullable": true
+            "nullable": true,
+            "example": [
+              1,
+              2
+            ]
           },
           "ai_chatbot_availability": {
             "type": "boolean",
@@ -63433,7 +63483,13 @@
               "$ref": "#/components/schemas/DynamicContentVariationJsonBlocksItemProperty"
             },
             "description": "The content blocks of a block variation. \u0060null\u0060 for inline dynamic content.",
-            "nullable": true
+            "nullable": true,
+            "example": [
+              {
+                "type": "paragraph",
+                "text": "You can request a refund within 30 days of purchase."
+              }
+            ]
           },
           "intentionally_empty": {
             "type": "boolean",
@@ -65318,7 +65374,11 @@
               "type": "integer"
             },
             "description": "The list of audience IDs to assign to this article for Fin AI Agent targeting. Sending a top-level \u0060audience_ids\u0060 broadcasts the same set to every locale. For per-locale targeting, use \u0060translated_content.\u003Clocale\u003E.audience_ids\u0060 instead. Sending both top-level and per-locale in the same request causes top-level to win. Unknown audience IDs return a 404 error. No partial commit occurs.",
-            "nullable": true
+            "nullable": true,
+            "example": [
+              1,
+              2
+            ]
           },
           "ai_chatbot_availability": {
             "type": "boolean",
@@ -65411,7 +65471,11 @@
               "type": "integer"
             },
             "description": "The list of audience IDs to target this internal article to for Fin AI Agent. Pass an empty array or omit the field for no audience targeting. Unknown audience IDs return a \u0060404\u0060 error with no partial commit.",
-            "nullable": true
+            "nullable": true,
+            "example": [
+              1,
+              2
+            ]
           },
           "ai_chatbot_availability": {
             "type": "boolean",
@@ -65899,7 +65963,11 @@
               "type": "integer"
             },
             "description": "The list of audience IDs to target this external page to for Fin AI Agent. Omitting the field preserves any default audience segments inherited from the parent content import source. Pass an explicit array to override inherited defaults with the given set. Pass \u0060[]\u0060 to clear all audience memberships (even if the source has defaults). Unknown audience IDs return a \u0060404\u0060 error with no partial commit.",
-            "nullable": true
+            "nullable": true,
+            "example": [
+              1,
+              2
+            ]
           }
         },
         "description": "You can add an External Page to your Fin Content Library."
@@ -69628,7 +69696,11 @@
               "type": "integer"
             },
             "description": "The list of audience IDs this external page is targeted to for Fin AI Agent. Empty array means no audience targeting is set.",
-            "nullable": true
+            "nullable": true,
+            "example": [
+              1,
+              2
+            ]
           }
         },
         "description": "External pages that you have added to your Fin Content Library.",
@@ -72902,7 +72974,10 @@
               "type": "integer"
             },
             "description": "The primary team ids for the team",
-            "nullable": true
+            "nullable": true,
+            "example": [
+              814865
+            ]
           },
           "secondary_team_ids": {
             "type": "array",
@@ -72910,7 +72985,10 @@
               "type": "integer"
             },
             "description": "The secondary team ids for the team",
-            "nullable": true
+            "nullable": true,
+            "example": [
+              493881
+            ]
           }
         },
         "description": "Admin priority levels for teams",
@@ -73871,7 +73949,11 @@
               "type": "integer"
             },
             "description": "The list of audience IDs to assign to this article for Fin AI Agent targeting. Sending a top-level \u0060audience_ids\u0060 broadcasts the same set to every locale. Sending \u0060audience_ids: []\u0060 clears all audience memberships from every locale. For per-locale targeting, use \u0060translated_content.\u003Clocale\u003E.audience_ids\u0060 instead. Sending both top-level and per-locale in the same request causes top-level to win. Unknown audience IDs return a 404 error. No partial commit occurs.",
-            "nullable": true
+            "nullable": true,
+            "example": [
+              1,
+              2
+            ]
           },
           "ai_chatbot_availability": {
             "type": "boolean",
@@ -73958,7 +74040,11 @@
               "type": "integer"
             },
             "description": "The list of audience IDs to target this internal article to for Fin AI Agent. Omitting the field leaves existing audience memberships unchanged (PATCH semantics). Pass \u0060[]\u0060 to clear all audience memberships. Unknown audience IDs return a \u0060404\u0060 error with no partial commit.",
-            "nullable": true
+            "nullable": true,
+            "example": [
+              1,
+              2
+            ]
           },
           "ai_chatbot_availability": {
             "type": "boolean",
@@ -74175,7 +74261,11 @@
               "type": "integer"
             },
             "description": "The list of audience IDs to target this external page to for Fin AI Agent. Omitting the field leaves existing audience memberships unchanged (PATCH semantics). Pass \u0060[]\u0060 to clear all audience memberships. Unknown audience IDs return a \u0060404\u0060 error with no partial commit.",
-            "nullable": true
+            "nullable": true,
+            "example": [
+              1,
+              2
+            ]
           }
         },
         "description": "You can update an External Page in your Fin Content Library."
@@ -75027,6 +75117,9 @@
           }
         ],
         "description": "The unique identifiers for the audiences to associate with this content import source. Can be a single integer or an array of integers.",
+        "example": [
+          5678
+        ],
         "nullable": true
       },
       "CreateMessageRequestTo": {
@@ -75641,6 +75734,9 @@
           }
         ],
         "description": "The unique identifiers for the audiences to associate with this content import source. Can be a single integer or an array of integers. Set to null or an empty array to remove all audiences.",
+        "example": [
+          5678
+        ],
         "nullable": true
       },
       "UpdateDataAttributeRequestListAttribute": {
@@ -75665,6 +75761,22 @@
               }
             ]
           }
+        }
+      },
+      "AiCallResponseData": {
+        "oneOf": [
+          {
+            "type": "object"
+          },
+          {
+            "type": "string",
+            "example": "abc123"
+          }
+        ],
+        "description": "The customer-defined data supplied when the call was registered, returned unchanged as an object or a string. Empty object when none was supplied.",
+        "example": {
+          "masterContactID": "abc123",
+          "DNIS": "\u002B18005551212"
         }
       },
       "RegisterFinVoiceCallRequestData": {
@@ -79205,21 +79317,6 @@
           }
         },
         "description": "The workflow configuration."
-      },
-      "AiCallResponseData": {
-        "anyOf": [
-          {
-            "type": "string"
-          },
-          {
-            "type": "object"
-          }
-        ],
-        "description": "The customer-defined data supplied when the call was registered, returned unchanged as an object or a string. Empty object when none was supplied.",
-        "example": {
-          "masterContactID": "abc123",
-          "DNIS": "\u002B18005551212"
-        }
       },
       "CreateDataAttributeRequestListAttributeOptionsItem": {
         "type": "object",
@@ -83828,7 +83925,8 @@
         "additionalProperties": {
           "type": "string"
         },
-        "description": "The query parameters to send. It has the same checks as \u0060tree.query\u0060."
+        "description": "The query parameters to send. It has the same checks as \u0060tree.query\u0060.",
+        "example": {}
       },
       "ApiTemplateItemNodeValuesProperty": {
         "type": "object",
@@ -99608,7 +99706,8 @@
       "additionalProperties": {
         "type": "string"
       },
-      "description": "The query parameters to send. It has the same checks as \u0060tree.query\u0060."
+      "description": "The query parameters to send. It has the same checks as \u0060tree.query\u0060.",
+      "example": {}
     },
     "ApiTemplateItemNodeValues": {
       "type": "object",
