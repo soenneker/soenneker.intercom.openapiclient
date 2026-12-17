@@ -34,6 +34,8 @@ namespace Soenneker.Intercom.OpenApiClient.Models
             else if (parseNode.GetChildNode("required_to_create") is { } nullNodeRequiredToCreate && nullNodeRequiredToCreate.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RequiredToCreate = null;
             if (parseNode.GetChildNode("required_to_create_for_contacts") is null) { _explicitNullValueRequiredToCreateForContacts = default!; _explicitNullProperties?.Remove("required_to_create_for_contacts"); }
             else if (parseNode.GetChildNode("required_to_create_for_contacts") is { } nullNodeRequiredToCreateForContacts && nullNodeRequiredToCreateForContacts.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RequiredToCreateForContacts = null;
+            if (parseNode.GetChildNode("required_to_resolve") is null) { _explicitNullValueRequiredToResolve = default!; _explicitNullProperties?.Remove("required_to_resolve"); }
+            else if (parseNode.GetChildNode("required_to_resolve") is { } nullNodeRequiredToResolve && nullNodeRequiredToResolve.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RequiredToResolve = null;
             if (parseNode.GetChildNode("visible_on_create") is null) { _explicitNullValueVisibleOnCreate = default!; _explicitNullProperties?.Remove("visible_on_create"); }
             else if (parseNode.GetChildNode("visible_on_create") is { } nullNodeVisibleOnCreate && nullNodeVisibleOnCreate.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) VisibleOnCreate = null;
             if (parseNode.GetChildNode("visible_to_contacts") is null) { _explicitNullValueVisibleToContacts = default!; _explicitNullProperties?.Remove("visible_to_contacts"); }
@@ -87,6 +89,9 @@ namespace Soenneker.Intercom.OpenApiClient.Models
         /// <summary>Whether the attribute is required to be filled in when contacts are creating the ticket in Messenger.</summary>
         public bool? RequiredToCreateForContacts { get => _explicitNullValueRequiredToCreateForContacts; set { _explicitNullValueRequiredToCreateForContacts = value; AdditionalData?.Remove("required_to_create_for_contacts"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("required_to_create_for_contacts"); else _explicitNullProperties?.Remove("required_to_create_for_contacts"); } }
         private bool? _explicitNullValueRequiredToCreateForContacts = default!;
+        /// <summary>Whether the attribute is required to be filled in before teammates can resolve the ticket.</summary>
+        public bool? RequiredToResolve { get => _explicitNullValueRequiredToResolve; set { _explicitNullValueRequiredToResolve = value; AdditionalData?.Remove("required_to_resolve"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("required_to_resolve"); else _explicitNullProperties?.Remove("required_to_resolve"); } }
+        private bool? _explicitNullValueRequiredToResolve = default!;
         /// <summary>Whether the attribute is visible to teammates when creating a ticket in Inbox.</summary>
         public bool? VisibleOnCreate { get => _explicitNullValueVisibleOnCreate; set { _explicitNullValueVisibleOnCreate = value; AdditionalData?.Remove("visible_on_create"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("visible_on_create"); else _explicitNullProperties?.Remove("visible_on_create"); } }
         private bool? _explicitNullValueVisibleOnCreate = default!;
@@ -101,6 +106,7 @@ namespace Soenneker.Intercom.OpenApiClient.Models
             AdditionalData = new Dictionary<string, object>();
             RequiredToCreate = false;
             RequiredToCreateForContacts = false;
+            RequiredToResolve = false;
             VisibleOnCreate = true;
             VisibleToContacts = true;
         }
@@ -120,7 +126,7 @@ namespace Soenneker.Intercom.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(10)
+            return new Dictionary<string, Action<IParseNode>>(11)
             {
                 { "allow_multiple_values", n => { AllowMultipleValues = n.GetBoolValue(); } },
                 { "data_type", n => { var parsed = n.GetEnumValue<global::Soenneker.Intercom.OpenApiClient.Models.CreateTicketTypeAttributeRequestDataType>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueDataType = default; _explicitNullProperties?.Remove("data_type"); AdditionalData["data_type"] = unknown; } else { DataType = parsed; AdditionalData.Remove("data_type"); } } },
@@ -130,6 +136,7 @@ namespace Soenneker.Intercom.OpenApiClient.Models
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "required_to_create", n => { RequiredToCreate = n.GetBoolValue(); } },
                 { "required_to_create_for_contacts", n => { RequiredToCreateForContacts = n.GetBoolValue(); } },
+                { "required_to_resolve", n => { RequiredToResolve = n.GetBoolValue(); } },
                 { "visible_on_create", n => { VisibleOnCreate = n.GetBoolValue(); } },
                 { "visible_to_contacts", n => { VisibleToContacts = n.GetBoolValue(); } },
             };
@@ -149,6 +156,7 @@ namespace Soenneker.Intercom.OpenApiClient.Models
             writer.WriteStringValue("name", Name);
             writer.WriteBoolValue("required_to_create", RequiredToCreate);
             writer.WriteBoolValue("required_to_create_for_contacts", RequiredToCreateForContacts);
+            writer.WriteBoolValue("required_to_resolve", RequiredToResolve);
             writer.WriteBoolValue("visible_on_create", VisibleOnCreate);
             writer.WriteBoolValue("visible_to_contacts", VisibleToContacts);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);

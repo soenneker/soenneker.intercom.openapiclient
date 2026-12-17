@@ -1,8 +1,8 @@
 {
-  "descriptionHash": "0BFB33CC9A55ABFFCC43D7397CE27B272BE7655A0632A40ED7C30D9F97BBA3E067B89C9735F19942B2B42F192FDB925AEAB6E65B914C913933C509D6157056A9",
+  "descriptionHash": "42784590F5CD3F4ACE74EDCBE6F4E94491015E6335FF8CCA48CFAC4436F8EA1B9BCEDB1BCE0C909DB2E29D5860801229DC33B6604083A468DCEA4B8B72DFFEEB",
   "descriptionLocation": "../../fixed.json",
   "lockFileVersion": "1.0.0",
-  "kiotaVersion": "1.39.0",
+  "kiotaVersion": "1.40.0",
   "clientClassName": "IntercomOpenApiClient",
   "typeAccessModifier": "Public",
   "clientNamespaceName": "Soenneker.Intercom.OpenApiClient",

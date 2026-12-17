@@ -40,6 +40,8 @@ namespace Soenneker.Intercom.OpenApiClient.Models
             else if (parseNode.GetChildNode("required_to_create") is { } nullNodeRequiredToCreate && nullNodeRequiredToCreate.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RequiredToCreate = null;
             if (parseNode.GetChildNode("required_to_create_for_contacts") is null) { _explicitNullValueRequiredToCreateForContacts = default!; _explicitNullProperties?.Remove("required_to_create_for_contacts"); }
             else if (parseNode.GetChildNode("required_to_create_for_contacts") is { } nullNodeRequiredToCreateForContacts && nullNodeRequiredToCreateForContacts.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RequiredToCreateForContacts = null;
+            if (parseNode.GetChildNode("required_to_resolve") is null) { _explicitNullValueRequiredToResolve = default!; _explicitNullProperties?.Remove("required_to_resolve"); }
+            else if (parseNode.GetChildNode("required_to_resolve") is { } nullNodeRequiredToResolve && nullNodeRequiredToResolve.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RequiredToResolve = null;
             if (parseNode.GetChildNode("ticket_type_id") is null) { _explicitNullValueTicketTypeId = default!; _explicitNullProperties?.Remove("ticket_type_id"); }
             else if (parseNode.GetChildNode("ticket_type_id") is { } nullNodeTicketTypeId && nullNodeTicketTypeId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) TicketTypeId = null;
             if (parseNode.GetChildNode("type") is null) { _explicitNullValueType = default!; _explicitNullProperties?.Remove("type"); }
@@ -124,6 +126,9 @@ namespace Soenneker.Intercom.OpenApiClient.Models
         /// <summary>Whether the attribute is required or not for contacts.</summary>
         public bool? RequiredToCreateForContacts { get => _explicitNullValueRequiredToCreateForContacts; set { _explicitNullValueRequiredToCreateForContacts = value; AdditionalData?.Remove("required_to_create_for_contacts"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("required_to_create_for_contacts"); else _explicitNullProperties?.Remove("required_to_create_for_contacts"); } }
         private bool? _explicitNullValueRequiredToCreateForContacts = default!;
+        /// <summary>Whether the attribute is required to be filled in before teammates can resolve the ticket.</summary>
+        public bool? RequiredToResolve { get => _explicitNullValueRequiredToResolve; set { _explicitNullValueRequiredToResolve = value; AdditionalData?.Remove("required_to_resolve"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("required_to_resolve"); else _explicitNullProperties?.Remove("required_to_resolve"); } }
+        private bool? _explicitNullValueRequiredToResolve = default!;
         /// <summary>The id of the ticket type that the attribute belongs to.</summary>
         public int? TicketTypeId { get => _explicitNullValueTicketTypeId; set { _explicitNullValueTicketTypeId = value; AdditionalData?.Remove("ticket_type_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("ticket_type_id"); else _explicitNullProperties?.Remove("ticket_type_id"); } }
         private int? _explicitNullValueTicketTypeId = default!;
@@ -164,6 +169,7 @@ namespace Soenneker.Intercom.OpenApiClient.Models
             AdditionalData = new Dictionary<string, object>();
             RequiredToCreate = false;
             RequiredToCreateForContacts = false;
+            RequiredToResolve = false;
             VisibleOnCreate = true;
             VisibleToContacts = true;
         }
@@ -185,7 +191,7 @@ namespace Soenneker.Intercom.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(17)
+            return new Dictionary<string, Action<IParseNode>>(18)
             {
                 { "archived", n => { Archived = n.GetBoolValue(); } },
                 { "created_at", n => { CreatedAt = n.GetLongValue(); } },
@@ -198,6 +204,7 @@ namespace Soenneker.Intercom.OpenApiClient.Models
                 { "order", n => { Order = n.GetIntValue(); } },
                 { "required_to_create", n => { RequiredToCreate = n.GetBoolValue(); } },
                 { "required_to_create_for_contacts", n => { RequiredToCreateForContacts = n.GetBoolValue(); } },
+                { "required_to_resolve", n => { RequiredToResolve = n.GetBoolValue(); } },
                 { "ticket_type_id", n => { TicketTypeId = n.GetIntValue(); } },
                 { "type", n => { Type = n.GetStringValue(); } },
                 { "updated_at", n => { UpdatedAt = n.GetLongValue(); } },
@@ -224,6 +231,7 @@ namespace Soenneker.Intercom.OpenApiClient.Models
             writer.WriteIntValue("order", Order);
             writer.WriteBoolValue("required_to_create", RequiredToCreate);
             writer.WriteBoolValue("required_to_create_for_contacts", RequiredToCreateForContacts);
+            writer.WriteBoolValue("required_to_resolve", RequiredToResolve);
             writer.WriteIntValue("ticket_type_id", TicketTypeId);
             writer.WriteStringValue("type", Type);
             writer.WriteLongValue("updated_at", UpdatedAt);

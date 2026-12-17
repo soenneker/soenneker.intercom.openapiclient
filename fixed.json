@@ -66437,6 +66437,12 @@
             "default": false,
             "example": false
           },
+          "required_to_resolve": {
+            "type": "boolean",
+            "description": "Whether the attribute is required to be filled in before teammates can resolve the ticket.",
+            "default": false,
+            "example": false
+          },
           "visible_on_create": {
             "type": "boolean",
             "description": "Whether the attribute is visible to teammates when creating a ticket in Inbox.",
@@ -70749,6 +70755,7 @@
           "2.16",
           "2.17",
           "2.18",
+          "2.19",
           "Preview"
         ],
         "type": "string",
@@ -70853,6 +70860,10 @@
             {
               "value": "2.18",
               "name": "Value218"
+            },
+            {
+              "value": "2.19",
+              "name": "Value219"
             }
           ]
         }
@@ -73627,6 +73638,12 @@
             "default": false,
             "example": false
           },
+          "required_to_resolve": {
+            "type": "boolean",
+            "description": "Whether the attribute is required to be filled in before teammates can resolve the ticket.",
+            "default": false,
+            "example": false
+          },
           "visible_on_create": {
             "type": "boolean",
             "description": "Whether the attribute is visible or not to teammates.",
@@ -74320,6 +74337,11 @@
             "type": "boolean",
             "description": "Whether the attribute is required to be filled in when contacts are creating the ticket in Messenger.",
             "default": false,
+            "example": false
+          },
+          "required_to_resolve": {
+            "type": "boolean",
+            "description": "Whether the attribute is required to be filled in before teammates can resolve the ticket.",
             "example": false
           },
           "visible_on_create": {
