@@ -78575,8 +78575,8 @@
           },
           "attribute_identifier": {
             "type": "string",
-            "description": "The unique identifier for the conversation data attribute to set. The attribute must be editable by teammates.",
-            "example": "15"
+            "description": "The identifier for the conversation data attribute to set, in the form \u0060conversation.custom_attribute.\u003Cid\u003E\u0060. You can also send the attribute\u0027s ID on its own, such as \u0060\u002215\u0022\u0060, and the macro stores and returns it in the full form. The attribute must be editable by teammates.",
+            "example": "conversation.custom_attribute.15"
           },
           "value": {
             "description": "The value to set the conversation data attribute to.",

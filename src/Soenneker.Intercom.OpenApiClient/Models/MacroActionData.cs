@@ -62,7 +62,7 @@ namespace Soenneker.Intercom.OpenApiClient.Models
         public string AssigneeId { get => _explicitNullValueAssigneeId; set { _explicitNullValueAssigneeId = value; AdditionalData?.Remove("assignee_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("assignee_id"); else _explicitNullProperties?.Remove("assignee_id"); } }
         private string _explicitNullValueAssigneeId = default!;
 #endif
-        /// <summary>The unique identifier for the conversation data attribute to set. The attribute must be editable by teammates.</summary>
+        /// <summary>The identifier for the conversation data attribute to set, in the form `conversation.custom_attribute.&lt;id&gt;`. You can also send the attribute&apos;s ID on its own, such as `&quot;15&quot;`, and the macro stores and returns it in the full form. The attribute must be editable by teammates.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? AttributeIdentifier { get => _explicitNullValueAttributeIdentifier; set { _explicitNullValueAttributeIdentifier = value; AdditionalData?.Remove("attribute_identifier"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("attribute_identifier"); else _explicitNullProperties?.Remove("attribute_identifier"); } }
