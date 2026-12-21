@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.Intercom.OpenApiClient.Models
 {
-    /// <summary>The format of the body (`unknown`). HTML is sanitized, Markdown is converted to HTML without any front matter, and plain text keeps its line breaks.</summary>
+    /// <summary>The format of the body (`unknown`). HTML is sanitized, Markdown is converted to HTML without any front matter, and plain text keeps its line breaks. After conversion, `script`, `style`, `noscript`, `template`, `title`, `meta`, `link` and `base` elements are dropped with their contents. If it&apos;s left out, it&apos;s `html`.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum ApiTemplateBodyFormat
     {

@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Intercom.OpenApiClient.Models
 {
     /// <summary>
-    /// The query parameters to send. It has the same checks as `tree.query`.
+    /// The query parameters to send. It has the same checks as `tree.query`, but its values can use placeholders from `node_values`.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class ApiTemplateItemQueryProperty : IAdditionalDataHolder, IParsable

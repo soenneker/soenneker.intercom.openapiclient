@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Intercom.OpenApiClient.Models
 {
     /// <summary>
-    /// An API template describes how to read a knowledge base through its vendor&apos;s REST API. Intercom requests the `tree`, a list of the knowledge base&apos;s nodes, such as folders and pages. For each node that is content, it then requests the `item`, such as the page&apos;s body. `mapping` says which fields of the node and the item become the imported content.A placeholder such as `{space_id}` in `base_url`, a path or a query value is filled from `variables`. In the item request, it can also be filled from `item.node_values`. Values filled into `base_url` or a path are URL-encoded. `{token}` stands for the source&apos;s token. It can only be used in `auth.value` or as an entire query value.When a template check fails, creating the source returns a `422` error whose message is `&lt;name&gt; fails the &lt;check&gt; check`, where `&lt;name&gt;` is the failing field below; see the create endpoint for the error shape. Each field below names its checks in brackets. Top-level keys other than the ones below are ignored and not stored.Intercom sends one tree request per sync. Paging isn&apos;t supported. A sync fails if the tree response is over 25 MB or has more than 50,000 nodes. Nodes nested more than 12 levels deep aren&apos;t imported. An item whose response is over 10 MB, or that the vendor returns as not found, is skipped. A redirect isn&apos;t followed and fails the sync. During a sync, if the vendor answers `429`, Intercom waits for the time in its `Retry-After` header, or 60 seconds if there&apos;s none, and then retries. If the vendor keeps answering `429`, the sync fails.
+    /// An API template describes how to read a knowledge base through its vendor&apos;s REST API. Intercom requests the `tree`, a list of the knowledge base&apos;s nodes, such as folders and pages. For each node that is content, it can then request the `item`, such as the page&apos;s body. `mapping` says which fields of the node and the item become the imported content. Each piece of content is imported as an internal article, so the source&apos;s audience rules apply to it. If the vendor lists one level at a time, `tree.child_calls` lists each node&apos;s child nodes. When the tree request or a child call has `paging`, Intercom requests every page of that call&apos;s list in turn.Write each value, such as a space or project ID, into the template itself. A placeholder such as `{page_id}` in the path or a query value of the item request or a child call is filled from that call&apos;s `node_values`. A value filled into a path is URL-encoded. `base_url` and the tree call can&apos;t use placeholders. `{token}` stands for the source&apos;s token. It can only be used in `auth.value` or as an entire query value.When a template check fails, creating the source returns a `422` error whose message is `&lt;name&gt; fails the &lt;check&gt; check`, where `&lt;name&gt;` is the failing field below; see the create endpoint for the error shape. Each field below names its checks in brackets. A field that is left out or `null` and has a default takes that default. Top-level keys other than the ones below are ignored and not stored, except `variables`, which fails the create request.A sync lists the whole tree before it fetches any item: every page of the tree call, then each child call once for every node the call before it listed, with every page of each. Nothing is imported until the whole tree is listed, so if a listing request fails, the content from earlier syncs is kept. A `404` on the first page of the tree call means the knowledge base is gone: the sync fails, and Intercom stops syncing the source automatically until a sync you start with `POST /ai/api_template_sources/{id}/sync` succeeds. A `404` on a later page or on a child call is handled like any other failed request.When a request fails with a status other than `401`, `403` or `429`, or times out, Intercom tries the sync again later, a few times at most. That includes a `400`, a `5xx`, and a `404` on a later page of the tree call or on a child call, but not a `404` on the tree call&apos;s first request, described above, or on an item, which is skipped. The sync&apos;s `status` stays `in_progress` until a try succeeds or the last one fails. A sync fails without another try if a call without `paging` gets a response that says it has more, as described under `tree.paging`, or if, in one try, a listing response is over 25 MB, the listing responses add up to more than 100 MB, the item responses add up to more than 500 MB, the listing finds more than 50,000 nodes, or more than 100,000 requests are sent, retries included.A node&apos;s level counts both kinds of nesting: the tree call&apos;s nodes are at level 1, and a node&apos;s child nodes, from `tree.children` or a child call, are one level below it. Nodes more than 12 levels deep aren&apos;t imported. An item whose response is over 10 MB, or that the vendor returns as not found, is skipped. A redirect isn&apos;t followed and fails the sync.During a sync, if the vendor answers `429`, Intercom waits for the longest time its `Retry-After`, `RateLimit-Reset` and `X-RateLimit-Reset` headers give, or 60 seconds if none gives one, and then retries. `Retry-After` is seconds or a date, `RateLimit-Reset` is seconds, and `X-RateLimit-Reset` is seconds, or a Unix time when it&apos;s over 1,000,000,000. If the vendor keeps answering `429`, the sync fails.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class ApiTemplate : IAdditionalDataHolder, IParsable
@@ -32,13 +32,11 @@ namespace Soenneker.Intercom.OpenApiClient.Models
             else if (parseNode.GetChildNode("name") is { } nullNodeName && nullNodeName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Name = null;
             if (parseNode.GetChildNode("tree") is null) { _explicitNullValueTree = default!; _explicitNullProperties?.Remove("tree"); }
             else if (parseNode.GetChildNode("tree") is { } nullNodeTree && nullNodeTree.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Tree = null;
-            if (parseNode.GetChildNode("variables") is null) { _explicitNullValueVariables = default!; _explicitNullProperties?.Remove("variables"); }
-            else if (parseNode.GetChildNode("variables") is { } nullNodeVariables && nullNodeVariables.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Variables = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>How the token is sent to the vendor. It must be an object (`invalid`).</summary>
+        /// <summary>The request header that carries the token. It must be an object (`invalid`). If it&apos;s left out, the token is sent as `Authorization` with the value `Bearer {token}`, unless a query value in any call is `{token}`. In that case no header is sent, and every call, including each child call and the item, must have a query value of `{token}` (`missing_token` on that call&apos;s `query`).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Intercom.OpenApiClient.Models.ApiTemplateAuth? Auth { get => _explicitNullValueAuth; set { _explicitNullValueAuth = value; AdditionalData?.Remove("auth"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("auth"); else _explicitNullProperties?.Remove("auth"); } }
@@ -48,7 +46,7 @@ namespace Soenneker.Intercom.OpenApiClient.Models
         public global::Soenneker.Intercom.OpenApiClient.Models.ApiTemplateAuth Auth { get => _explicitNullValueAuth; set { _explicitNullValueAuth = value; AdditionalData?.Remove("auth"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("auth"); else _explicitNullProperties?.Remove("auth"); } }
         private global::Soenneker.Intercom.OpenApiClient.Models.ApiTemplateAuth _explicitNullValueAuth = default!;
 #endif
-        /// <summary>The base URL of the vendor&apos;s API. It must be an `https` URL with a host (`not_https`); a URL that can&apos;t be parsed, including one with malformed percent-encoding, also fails `not_https`. It must have no query or fragment (`query_or_fragment`) and no user name or password (`userinfo`), and can&apos;t be on an Intercom domain (`intercom_host`). It can use placeholders from `variables` (`undeclared_placeholder`).</summary>
+        /// <summary>The base URL of the vendor&apos;s API. It must be an `https` URL with a host (`not_https`). A URL that can&apos;t be parsed also fails `not_https`, and a host whose percent-encoding doesn&apos;t decode to valid UTF-8 text, such as `%ff`, fails `invalid`. It must have no query or fragment (`query_or_fragment`) and no user name or password (`userinfo`), and can&apos;t be on an Intercom domain (`intercom_host`). It can&apos;t use placeholders (`undeclared_placeholder`).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? BaseUrl { get => _explicitNullValueBaseUrl; set { _explicitNullValueBaseUrl = value; AdditionalData?.Remove("base_url"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("base_url"); else _explicitNullProperties?.Remove("base_url"); } }
@@ -58,10 +56,10 @@ namespace Soenneker.Intercom.OpenApiClient.Models
         public string BaseUrl { get => _explicitNullValueBaseUrl; set { _explicitNullValueBaseUrl = value; AdditionalData?.Remove("base_url"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("base_url"); else _explicitNullProperties?.Remove("base_url"); } }
         private string _explicitNullValueBaseUrl = default!;
 #endif
-        /// <summary>The format of the body (`unknown`). HTML is sanitized, Markdown is converted to HTML without any front matter, and plain text keeps its line breaks.</summary>
+        /// <summary>The format of the body (`unknown`). HTML is sanitized, Markdown is converted to HTML without any front matter, and plain text keeps its line breaks. After conversion, `script`, `style`, `noscript`, `template`, `title`, `meta`, `link` and `base` elements are dropped with their contents. If it&apos;s left out, it&apos;s `html`.</summary>
         public global::Soenneker.Intercom.OpenApiClient.Models.ApiTemplateBodyFormat? BodyFormat { get => _explicitNullValueBodyFormat; set { _explicitNullValueBodyFormat = value; AdditionalData?.Remove("body_format"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("body_format"); else _explicitNullProperties?.Remove("body_format"); } }
         private global::Soenneker.Intercom.OpenApiClient.Models.ApiTemplateBodyFormat? _explicitNullValueBodyFormat = default!;
-        /// <summary>The request that fetches a content node&apos;s item, made once for each node that matches `tree.content_if`. It must be an object (`invalid`) with a `path` (`missing_keys`). Its path and query values can use placeholders from `variables` and `node_values` (`undeclared_placeholder`).</summary>
+        /// <summary>The request that fetches a content node&apos;s item, made once for each node that matches `tree.content_if`. It must be an object (`invalid`) with a `path` (`missing_keys`). Leave it out if the tree&apos;s nodes hold everything `mapping` reads. No item is then requested, and `mapping` can only read from `node`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Intercom.OpenApiClient.Models.ApiTemplateItem? Item { get => _explicitNullValueItem; set { _explicitNullValueItem = value; AdditionalData?.Remove("item"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("item"); else _explicitNullProperties?.Remove("item"); } }
@@ -71,7 +69,7 @@ namespace Soenneker.Intercom.OpenApiClient.Models
         public global::Soenneker.Intercom.OpenApiClient.Models.ApiTemplateItem Item { get => _explicitNullValueItem; set { _explicitNullValueItem = value; AdditionalData?.Remove("item"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("item"); else _explicitNullProperties?.Remove("item"); } }
         private global::Soenneker.Intercom.OpenApiClient.Models.ApiTemplateItem _explicitNullValueItem = default!;
 #endif
-        /// <summary>Where each field of the imported content comes from. Each value is a list that starts with `node` or `item`, followed by the keys to follow in it. An integer key indexes into a list. It must be an object (`invalid`) with `id`, `title`, `body` and `updated_at` (`missing_keys`), and each value must have this form (`invalid`).</summary>
+        /// <summary>Where each field of the imported content comes from. Each value is a list that starts with `node` or `item`, followed by the keys to follow in it. An integer key indexes into a list. It must be an object (`invalid`) with `id`, `title` and `body` (`missing_keys`), and each value must have this form (`invalid`). A value can only start with `item` if the template has an `item` (`missing_item`).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Intercom.OpenApiClient.Models.ApiTemplateMapping? Mapping { get => _explicitNullValueMapping; set { _explicitNullValueMapping = value; AdditionalData?.Remove("mapping"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("mapping"); else _explicitNullProperties?.Remove("mapping"); } }
@@ -91,7 +89,7 @@ namespace Soenneker.Intercom.OpenApiClient.Models
         public string Name { get => _explicitNullValueName; set { _explicitNullValueName = value; AdditionalData?.Remove("name"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("name"); else _explicitNullProperties?.Remove("name"); } }
         private string _explicitNullValueName = default!;
 #endif
-        /// <summary>The request that lists the knowledge base&apos;s nodes. It must be an object (`invalid`) with `path`, `nodes` and `content_if` (`missing_keys`). Its path and query values can only use placeholders from `variables` (`undeclared_placeholder`).</summary>
+        /// <summary>The request that lists the knowledge base&apos;s nodes. It must be an object (`invalid`) with `path` and `nodes` (`missing_keys`).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Intercom.OpenApiClient.Models.ApiTemplateTree? Tree { get => _explicitNullValueTree; set { _explicitNullValueTree = value; AdditionalData?.Remove("tree"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("tree"); else _explicitNullProperties?.Remove("tree"); } }
@@ -100,16 +98,6 @@ namespace Soenneker.Intercom.OpenApiClient.Models
 #else
         public global::Soenneker.Intercom.OpenApiClient.Models.ApiTemplateTree Tree { get => _explicitNullValueTree; set { _explicitNullValueTree = value; AdditionalData?.Remove("tree"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("tree"); else _explicitNullProperties?.Remove("tree"); } }
         private global::Soenneker.Intercom.OpenApiClient.Models.ApiTemplateTree _explicitNullValueTree = default!;
-#endif
-        /// <summary>The names of the template&apos;s variables. Each name may only use letters, digits and underscores (`invalid`), and can&apos;t look like a credential, such as `api_key`, `token` or `secret` (`credential_name`). Use an empty list if the template has no variables.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public List<string>? Variables { get => _explicitNullValueVariables; set { _explicitNullValueVariables = value; AdditionalData?.Remove("variables"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("variables"); else _explicitNullProperties?.Remove("variables"); } }
-        private List<string>? _explicitNullValueVariables = default!;
-#nullable restore
-#else
-        public List<string> Variables { get => _explicitNullValueVariables; set { _explicitNullValueVariables = value; AdditionalData?.Remove("variables"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("variables"); else _explicitNullProperties?.Remove("variables"); } }
-        private List<string> _explicitNullValueVariables = default!;
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Intercom.OpenApiClient.Models.ApiTemplate"/> and sets the default values.
@@ -134,7 +122,7 @@ namespace Soenneker.Intercom.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(8)
+            return new Dictionary<string, Action<IParseNode>>(7)
             {
                 { "auth", n => { Auth = n.GetObjectValue<global::Soenneker.Intercom.OpenApiClient.Models.ApiTemplateAuth>(global::Soenneker.Intercom.OpenApiClient.Models.ApiTemplateAuth.CreateFromDiscriminatorValue); } },
                 { "base_url", n => { BaseUrl = n.GetStringValue(); } },
@@ -143,7 +131,6 @@ namespace Soenneker.Intercom.OpenApiClient.Models
                 { "mapping", n => { Mapping = n.GetObjectValue<global::Soenneker.Intercom.OpenApiClient.Models.ApiTemplateMapping>(global::Soenneker.Intercom.OpenApiClient.Models.ApiTemplateMapping.CreateFromDiscriminatorValue); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "tree", n => { Tree = n.GetObjectValue<global::Soenneker.Intercom.OpenApiClient.Models.ApiTemplateTree>(global::Soenneker.Intercom.OpenApiClient.Models.ApiTemplateTree.CreateFromDiscriminatorValue); } },
-                { "variables", n => { Variables = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
             };
         }
         /// <summary>
@@ -160,7 +147,6 @@ namespace Soenneker.Intercom.OpenApiClient.Models
             writer.WriteObjectValue<global::Soenneker.Intercom.OpenApiClient.Models.ApiTemplateMapping>("mapping", Mapping);
             writer.WriteStringValue("name", Name);
             writer.WriteObjectValue<global::Soenneker.Intercom.OpenApiClient.Models.ApiTemplateTree>("tree", Tree);
-            writer.WriteCollectionOfPrimitiveValues<string>("variables", Variables);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

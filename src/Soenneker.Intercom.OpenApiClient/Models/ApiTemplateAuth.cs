@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Intercom.OpenApiClient.Models
 {
     /// <summary>
-    /// How the token is sent to the vendor. It must be an object (`invalid`).
+    /// The request header that carries the token. It must be an object (`invalid`). If it&apos;s left out, the token is sent as `Authorization` with the value `Bearer {token}`, unless a query value in any call is `{token}`. In that case no header is sent, and every call, including each child call and the item, must have a query value of `{token}` (`missing_token` on that call&apos;s `query`).
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class ApiTemplateAuth : IAdditionalDataHolder, IParsable

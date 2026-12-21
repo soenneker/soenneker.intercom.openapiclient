@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Intercom.OpenApiClient.Models
 {
     /// <summary>
-    /// The request that lists the knowledge base&apos;s nodes. It must be an object (`invalid`) with `path`, `nodes` and `content_if` (`missing_keys`). Its path and query values can only use placeholders from `variables` (`undeclared_placeholder`).
+    /// The request that lists the knowledge base&apos;s nodes. It must be an object (`invalid`) with `path` and `nodes` (`missing_keys`).
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class ApiTemplateTree : IAdditionalDataHolder, IParsable
@@ -18,6 +18,8 @@ namespace Soenneker.Intercom.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("child_calls") is null) { _explicitNullValueChildCalls = default!; _explicitNullProperties?.Remove("child_calls"); }
+            else if (parseNode.GetChildNode("child_calls") is { } nullNodeChildCalls && nullNodeChildCalls.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ChildCalls = null;
             if (parseNode.GetChildNode("children") is null) { _explicitNullValueChildren = default!; _explicitNullProperties?.Remove("children"); }
             else if (parseNode.GetChildNode("children") is { } nullNodeChildren && nullNodeChildren.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Children = null;
             if (parseNode.GetChildNode("content_if") is null) { _explicitNullValueContentIf = default!; _explicitNullProperties?.Remove("content_if"); }
@@ -28,6 +30,8 @@ namespace Soenneker.Intercom.OpenApiClient.Models
             else if (parseNode.GetChildNode("folder_if_has_children") is { } nullNodeFolderIfHasChildren && nullNodeFolderIfHasChildren.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) FolderIfHasChildren = null;
             if (parseNode.GetChildNode("nodes") is null) { _explicitNullValueNodes = default!; _explicitNullProperties?.Remove("nodes"); }
             else if (parseNode.GetChildNode("nodes") is { } nullNodeNodes && nullNodeNodes.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Nodes = null;
+            if (parseNode.GetChildNode("paging") is null) { _explicitNullValuePaging = default!; _explicitNullProperties?.Remove("paging"); }
+            else if (parseNode.GetChildNode("paging") is { } nullNodePaging && nullNodePaging.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Paging = null;
             if (parseNode.GetChildNode("path") is null) { _explicitNullValuePath = default!; _explicitNullProperties?.Remove("path"); }
             else if (parseNode.GetChildNode("path") is { } nullNodePath && nullNodePath.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Path = null;
             if (parseNode.GetChildNode("query") is null) { _explicitNullValueQuery = default!; _explicitNullProperties?.Remove("query"); }
@@ -36,6 +40,16 @@ namespace Soenneker.Intercom.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>The requests that list child nodes, for a vendor that lists one level at a time. The first child call is made once for each node the tree call listed, the second once for each node the first child call listed, and so on. A call is made for every node the call before it listed, whether or not that node is content or a folder, but not for nodes nested inside it through `children`. The nodes a child call lists become child nodes of the node it was made for, after any nodes under `children`, and they follow the same `children`, `content_if`, `folder_if` and `folder_if_has_children` as the tree&apos;s nodes. It must be a list of at most 11 calls (`invalid`). A failing check in a child call names it by its index, such as `tree.child_calls.0` or `tree.child_calls.0.path`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.Intercom.OpenApiClient.Models.ApiTemplateTreeChildCallsItem>? ChildCalls { get => _explicitNullValueChildCalls; set { _explicitNullValueChildCalls = value; AdditionalData?.Remove("child_calls"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("child_calls"); else _explicitNullProperties?.Remove("child_calls"); } }
+        private List<global::Soenneker.Intercom.OpenApiClient.Models.ApiTemplateTreeChildCallsItem>? _explicitNullValueChildCalls = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.Intercom.OpenApiClient.Models.ApiTemplateTreeChildCallsItem> ChildCalls { get => _explicitNullValueChildCalls; set { _explicitNullValueChildCalls = value; AdditionalData?.Remove("child_calls"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("child_calls"); else _explicitNullProperties?.Remove("child_calls"); } }
+        private List<global::Soenneker.Intercom.OpenApiClient.Models.ApiTemplateTreeChildCallsItem> _explicitNullValueChildCalls = default!;
+#endif
         /// <summary>The key on a node that holds its child nodes, for a tree whose nodes are nested.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -46,7 +60,7 @@ namespace Soenneker.Intercom.OpenApiClient.Models
         public string Children { get => _explicitNullValueChildren; set { _explicitNullValueChildren = value; AdditionalData?.Remove("children"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("children"); else _explicitNullProperties?.Remove("children"); } }
         private string _explicitNullValueChildren = default!;
 #endif
-        /// <summary>The conditions for a node to be imported as content. A condition is an object of keys and values, and a node matches it when the node has each of those values at those keys. A node is imported when it matches any condition. It must be a non-empty list of objects (`invalid`).</summary>
+        /// <summary>The conditions for a node to be imported as content. A condition is an object of keys and values, and a node matches it when the node has each of those values at those keys. A node is imported when it matches any condition. It must be a non-empty list of objects (`invalid`). If it&apos;s left out, every node is content.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Soenneker.Intercom.OpenApiClient.Models.ApiTemplateTreeContentIfItemProperty>? ContentIf { get => _explicitNullValueContentIf; set { _explicitNullValueContentIf = value; AdditionalData?.Remove("content_if"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("content_if"); else _explicitNullProperties?.Remove("content_if"); } }
@@ -79,7 +93,17 @@ namespace Soenneker.Intercom.OpenApiClient.Models
         public List<global::Soenneker.Intercom.OpenApiClient.Models.ApiTemplateTree.ApiTemplateTree_nodes> Nodes { get => _explicitNullValueNodes; set { _explicitNullValueNodes = value; AdditionalData?.Remove("nodes"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("nodes"); else _explicitNullProperties?.Remove("nodes"); } }
         private List<global::Soenneker.Intercom.OpenApiClient.Models.ApiTemplateTree.ApiTemplateTree_nodes> _explicitNullValueNodes = default!;
 #endif
-        /// <summary>The request path, relative to `base_url`. It can&apos;t be an absolute URL, contain `//` or have a `:` in its first segment (`not_relative`), can&apos;t contain `?` or `#` (`query_or_fragment`), and must be a valid URL path (`invalid`). Use `query` for query parameters.</summary>
+        /// <summary>How to request every page of the tree call, for a vendor that pages its lists. Intercom stops after a page that lists no nodes, or once `style` says the page was the last. Without `paging`, the request is sent once, and a response that says it has more fails the sync without another try. A response says it has more if, at its top level or under `meta`, `total` or `total_count` is an integer larger than the number of entries it lists, `total_pages` or `page_count` is an integer larger than 1, `has_more`, `hasMore`, `has_next_page` or `hasNextPage` is `true`, or `next_cursor`, `nextCursor`, `next_page_token` or `nextPageToken` isn&apos;t blank. When the source is created, the token check sends the tree request once, without `param`. If the tree has no `paging` and that response says it has more, the source isn&apos;t created; see the create endpoint. It must be an object with `style`, `param` and the key its `style` needs, each of the form below (`invalid`).</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Intercom.OpenApiClient.Models.ApiTemplateTreePaging? Paging { get => _explicitNullValuePaging; set { _explicitNullValuePaging = value; AdditionalData?.Remove("paging"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("paging"); else _explicitNullProperties?.Remove("paging"); } }
+        private global::Soenneker.Intercom.OpenApiClient.Models.ApiTemplateTreePaging? _explicitNullValuePaging = default!;
+#nullable restore
+#else
+        public global::Soenneker.Intercom.OpenApiClient.Models.ApiTemplateTreePaging Paging { get => _explicitNullValuePaging; set { _explicitNullValuePaging = value; AdditionalData?.Remove("paging"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("paging"); else _explicitNullProperties?.Remove("paging"); } }
+        private global::Soenneker.Intercom.OpenApiClient.Models.ApiTemplateTreePaging _explicitNullValuePaging = default!;
+#endif
+        /// <summary>The request path, relative to `base_url`. It can&apos;t be an absolute URL, contain `//` or have a `:` in its first segment (`not_relative`), can&apos;t contain `?` or `#` (`query_or_fragment`), must be a valid URL path (`invalid`), and can&apos;t use placeholders (`undeclared_placeholder`). Use `query` for query parameters.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Path { get => _explicitNullValuePath; set { _explicitNullValuePath = value; AdditionalData?.Remove("path"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("path"); else _explicitNullProperties?.Remove("path"); } }
@@ -89,7 +113,7 @@ namespace Soenneker.Intercom.OpenApiClient.Models
         public string Path { get => _explicitNullValuePath; set { _explicitNullValuePath = value; AdditionalData?.Remove("path"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("path"); else _explicitNullProperties?.Remove("path"); } }
         private string _explicitNullValuePath = default!;
 #endif
-        /// <summary>The query parameters to send. Values must be strings (`invalid`). A value of exactly `{token}` is replaced with the source&apos;s token. A parameter whose name looks like a credential, such as `api_key` or `access_token`, must have the value `{token}` (`literal_credential`).</summary>
+        /// <summary>The query parameters to send. Values must be strings (`invalid`). A value of exactly `{token}` is replaced with the source&apos;s token, and no other placeholder can be used (`undeclared_placeholder`). A parameter whose name looks like a credential, such as `api_key` or `access_token`, must have the value `{token}` (`literal_credential`).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Intercom.OpenApiClient.Models.ApiTemplateTreeQueryProperty? Query { get => _explicitNullValueQuery; set { _explicitNullValueQuery = value; AdditionalData?.Remove("query"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("query"); else _explicitNullProperties?.Remove("query"); } }
@@ -122,13 +146,15 @@ namespace Soenneker.Intercom.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(7)
+            return new Dictionary<string, Action<IParseNode>>(9)
             {
+                { "child_calls", n => { ChildCalls = n.GetCollectionOfObjectValues<global::Soenneker.Intercom.OpenApiClient.Models.ApiTemplateTreeChildCallsItem>(global::Soenneker.Intercom.OpenApiClient.Models.ApiTemplateTreeChildCallsItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "children", n => { Children = n.GetStringValue(); } },
                 { "content_if", n => { ContentIf = n.GetCollectionOfObjectValues<global::Soenneker.Intercom.OpenApiClient.Models.ApiTemplateTreeContentIfItemProperty>(global::Soenneker.Intercom.OpenApiClient.Models.ApiTemplateTreeContentIfItemProperty.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "folder_if", n => { FolderIf = n.GetCollectionOfObjectValues<global::Soenneker.Intercom.OpenApiClient.Models.ApiTemplateTreeFolderIfItemProperty>(global::Soenneker.Intercom.OpenApiClient.Models.ApiTemplateTreeFolderIfItemProperty.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "folder_if_has_children", n => { FolderIfHasChildren = n.GetBoolValue(); } },
                 { "nodes", n => { Nodes = n.GetCollectionOfObjectValues<global::Soenneker.Intercom.OpenApiClient.Models.ApiTemplateTree.ApiTemplateTree_nodes>(global::Soenneker.Intercom.OpenApiClient.Models.ApiTemplateTree.ApiTemplateTree_nodes.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "paging", n => { Paging = n.GetObjectValue<global::Soenneker.Intercom.OpenApiClient.Models.ApiTemplateTreePaging>(global::Soenneker.Intercom.OpenApiClient.Models.ApiTemplateTreePaging.CreateFromDiscriminatorValue); } },
                 { "path", n => { Path = n.GetStringValue(); } },
                 { "query", n => { Query = n.GetObjectValue<global::Soenneker.Intercom.OpenApiClient.Models.ApiTemplateTreeQueryProperty>(global::Soenneker.Intercom.OpenApiClient.Models.ApiTemplateTreeQueryProperty.CreateFromDiscriminatorValue); } },
             };
@@ -140,11 +166,13 @@ namespace Soenneker.Intercom.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteCollectionOfObjectValues<global::Soenneker.Intercom.OpenApiClient.Models.ApiTemplateTreeChildCallsItem>("child_calls", ChildCalls);
             writer.WriteStringValue("children", Children);
             writer.WriteCollectionOfObjectValues<global::Soenneker.Intercom.OpenApiClient.Models.ApiTemplateTreeContentIfItemProperty>("content_if", ContentIf);
             writer.WriteCollectionOfObjectValues<global::Soenneker.Intercom.OpenApiClient.Models.ApiTemplateTreeFolderIfItemProperty>("folder_if", FolderIf);
             writer.WriteBoolValue("folder_if_has_children", FolderIfHasChildren);
             writer.WriteCollectionOfObjectValues<global::Soenneker.Intercom.OpenApiClient.Models.ApiTemplateTree.ApiTemplateTree_nodes>("nodes", Nodes);
+            writer.WriteObjectValue<global::Soenneker.Intercom.OpenApiClient.Models.ApiTemplateTreePaging>("paging", Paging);
             writer.WriteStringValue("path", Path);
             writer.WriteObjectValue<global::Soenneker.Intercom.OpenApiClient.Models.ApiTemplateTreeQueryProperty>("query", Query);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);

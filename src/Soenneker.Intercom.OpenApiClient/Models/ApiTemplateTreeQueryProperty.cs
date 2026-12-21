@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Intercom.OpenApiClient.Models
 {
     /// <summary>
-    /// The query parameters to send. Values must be strings (`invalid`). A value of exactly `{token}` is replaced with the source&apos;s token. A parameter whose name looks like a credential, such as `api_key` or `access_token`, must have the value `{token}` (`literal_credential`).
+    /// The query parameters to send. Values must be strings (`invalid`). A value of exactly `{token}` is replaced with the source&apos;s token, and no other placeholder can be used (`undeclared_placeholder`). A parameter whose name looks like a credential, such as `api_key` or `access_token`, must have the value `{token}` (`literal_credential`).
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class ApiTemplateTreeQueryProperty : IAdditionalDataHolder, IParsable

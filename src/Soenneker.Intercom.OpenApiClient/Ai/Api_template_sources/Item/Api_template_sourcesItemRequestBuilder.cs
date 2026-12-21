@@ -40,7 +40,7 @@ namespace Soenneker.Intercom.OpenApiClient.Ai.Api_template_sources.Item
         {
         }
         /// <summary>
-        /// You can retrieve an API template source, with its template, its variables and the status of its latest sync. The source&apos;s token is never returned.OAuth tokens must have the `read_write_ai_content` scope.
+        /// You can retrieve an API template source, with its template and the status of its latest sync. The source&apos;s token is never returned.OAuth tokens must have the `read_write_ai_content` scope.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Intercom.OpenApiClient.Models.ApiTemplateSource"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -102,7 +102,7 @@ namespace Soenneker.Intercom.OpenApiClient.Ai.Api_template_sources.Item
             return await RequestAdapter.SendAsync<global::Soenneker.Intercom.OpenApiClient.Models.ApiTemplateSource>(requestInfo, global::Soenneker.Intercom.OpenApiClient.Models.ApiTemplateSource.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// You can retrieve an API template source, with its template, its variables and the status of its latest sync. The source&apos;s token is never returned.OAuth tokens must have the `read_write_ai_content` scope.
+        /// You can retrieve an API template source, with its template and the status of its latest sync. The source&apos;s token is never returned.OAuth tokens must have the `read_write_ai_content` scope.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

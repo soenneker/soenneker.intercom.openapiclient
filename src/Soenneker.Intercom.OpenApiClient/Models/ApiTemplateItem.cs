@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Intercom.OpenApiClient.Models
 {
     /// <summary>
-    /// The request that fetches a content node&apos;s item, made once for each node that matches `tree.content_if`. It must be an object (`invalid`) with a `path` (`missing_keys`). Its path and query values can use placeholders from `variables` and `node_values` (`undeclared_placeholder`).
+    /// The request that fetches a content node&apos;s item, made once for each node that matches `tree.content_if`. It must be an object (`invalid`) with a `path` (`missing_keys`). Leave it out if the tree&apos;s nodes hold everything `mapping` reads. No item is then requested, and `mapping` can only read from `node`.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class ApiTemplateItem : IAdditionalDataHolder, IParsable
@@ -38,7 +38,7 @@ namespace Soenneker.Intercom.OpenApiClient.Models
         public global::Soenneker.Intercom.OpenApiClient.Models.ApiTemplateItemNodeValuesProperty NodeValues { get => _explicitNullValueNodeValues; set { _explicitNullValueNodeValues = value; AdditionalData?.Remove("node_values"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("node_values"); else _explicitNullProperties?.Remove("node_values"); } }
         private global::Soenneker.Intercom.OpenApiClient.Models.ApiTemplateItemNodeValuesProperty _explicitNullValueNodeValues = default!;
 #endif
-        /// <summary>The request path, relative to `base_url`. It has the same checks as `tree.path`.</summary>
+        /// <summary>The request path, relative to `base_url`. It has the same checks as `tree.path`, but can use placeholders from `node_values`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Path { get => _explicitNullValuePath; set { _explicitNullValuePath = value; AdditionalData?.Remove("path"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("path"); else _explicitNullProperties?.Remove("path"); } }
@@ -48,7 +48,7 @@ namespace Soenneker.Intercom.OpenApiClient.Models
         public string Path { get => _explicitNullValuePath; set { _explicitNullValuePath = value; AdditionalData?.Remove("path"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("path"); else _explicitNullProperties?.Remove("path"); } }
         private string _explicitNullValuePath = default!;
 #endif
-        /// <summary>The query parameters to send. It has the same checks as `tree.query`.</summary>
+        /// <summary>The query parameters to send. It has the same checks as `tree.query`, but its values can use placeholders from `node_values`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Intercom.OpenApiClient.Models.ApiTemplateItemQueryProperty? Query { get => _explicitNullValueQuery; set { _explicitNullValueQuery = value; AdditionalData?.Remove("query"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("query"); else _explicitNullProperties?.Remove("query"); } }

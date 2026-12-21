@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Intercom.OpenApiClient.Models
 {
     /// <summary>
-    /// Where each field of the imported content comes from. Each value is a list that starts with `node` or `item`, followed by the keys to follow in it. An integer key indexes into a list. It must be an object (`invalid`) with `id`, `title`, `body` and `updated_at` (`missing_keys`), and each value must have this form (`invalid`).
+    /// Where each field of the imported content comes from. Each value is a list that starts with `node` or `item`, followed by the keys to follow in it. An integer key indexes into a list. It must be an object (`invalid`) with `id`, `title` and `body` (`missing_keys`), and each value must have this form (`invalid`). A value can only start with `item` if the template has an `item` (`missing_item`).
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class ApiTemplateMapping : IAdditionalDataHolder, IParsable
@@ -32,7 +32,7 @@ namespace Soenneker.Intercom.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The body, in `body_format`.</summary>
+        /// <summary>The body, in `body_format`. If it starts with a heading that repeats the title, the heading is dropped, as the article shows its title. Content whose body has no text and no image once sanitized isn&apos;t imported.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Soenneker.Intercom.OpenApiClient.Models.ApiTemplateMapping.ApiTemplateMapping_body>? Body { get => _explicitNullValueBody; set { _explicitNullValueBody = value; AdditionalData?.Remove("body"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("body"); else _explicitNullProperties?.Remove("body"); } }
@@ -72,7 +72,7 @@ namespace Soenneker.Intercom.OpenApiClient.Models
         public List<global::Soenneker.Intercom.OpenApiClient.Models.ApiTemplateMapping.ApiTemplateMapping_title> Title { get => _explicitNullValueTitle; set { _explicitNullValueTitle = value; AdditionalData?.Remove("title"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("title"); else _explicitNullProperties?.Remove("title"); } }
         private List<global::Soenneker.Intercom.OpenApiClient.Models.ApiTemplateMapping.ApiTemplateMapping_title> _explicitNullValueTitle = default!;
 #endif
-        /// <summary>When the content was last updated, as a date and time such as `2024-12-18T15:47:39Z`. A value that can&apos;t be read as a date is ignored.</summary>
+        /// <summary>When the content was last updated, as a date and time such as `2024-12-18T15:47:39Z`. A value that can&apos;t be read as a date is ignored. Creating a source fails without it; see the create endpoint.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Soenneker.Intercom.OpenApiClient.Models.ApiTemplateMapping.ApiTemplateMapping_updated_at>? UpdatedAt { get => _explicitNullValueUpdatedAt; set { _explicitNullValueUpdatedAt = value; AdditionalData?.Remove("updated_at"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("updated_at"); else _explicitNullProperties?.Remove("updated_at"); } }
