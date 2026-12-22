@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Intercom.OpenApiClient.Models
 {
     /// <summary>
-    /// Where each field of the imported content comes from. Each value is a list that starts with `node` or `item`, followed by the keys to follow in it. An integer key indexes into a list. It must be an object (`invalid`) with `id`, `title` and `body` (`missing_keys`), and each value must have this form (`invalid`). A value can only start with `item` if the template has an `item` (`missing_item`).
+    /// Where each field of the imported content comes from. Each value is a list that starts with `node` or `item`, followed by the keys to follow in it. An integer key indexes into a list. `body` can also be `[&quot;item&quot;]`, to use the whole item response, or a list of sections, each with its own path. The mapping must be an object (`invalid`) with `id`, `title` and `body` (`missing_keys`), and each value must have this form (`invalid`). A value can only start with `item` if the template has an `item` (`missing_item`).
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class ApiTemplateMapping : IAdditionalDataHolder, IParsable
@@ -32,15 +32,15 @@ namespace Soenneker.Intercom.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The body, in `body_format`. If it starts with a heading that repeats the title, the heading is dropped, as the article shows its title. Content whose body has no text and no image once sanitized isn&apos;t imported.</summary>
+        /// <summary>The page&apos;s content, in the format set by `body_format`. Send one path, or a list of up to 25 sections to join several fields into one page. Sections are imported in the order you list them, and `body_format` applies to all of them. A section whose value is empty, or is a JSON object or list, is left out along with its heading. If the body starts with a heading that repeats the title, the heading is dropped, as the article shows its title. A page with no content in its body isn&apos;t imported. Checks: `invalid`, `missing_item`, `invalid_heading` when a section&apos;s `heading` isn&apos;t a string, and `too_many` for more than 25 sections. Each is reported on `mapping.body`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Soenneker.Intercom.OpenApiClient.Models.ApiTemplateMapping.ApiTemplateMapping_body>? Body { get => _explicitNullValueBody; set { _explicitNullValueBody = value; AdditionalData?.Remove("body"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("body"); else _explicitNullProperties?.Remove("body"); } }
-        private List<global::Soenneker.Intercom.OpenApiClient.Models.ApiTemplateMapping.ApiTemplateMapping_body>? _explicitNullValueBody = default!;
+        public global::Soenneker.Intercom.OpenApiClient.Models.ApiTemplateMappingBody? Body { get => _explicitNullValueBody; set { _explicitNullValueBody = value; AdditionalData?.Remove("body"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("body"); else _explicitNullProperties?.Remove("body"); } }
+        private global::Soenneker.Intercom.OpenApiClient.Models.ApiTemplateMappingBody? _explicitNullValueBody = default!;
 #nullable restore
 #else
-        public List<global::Soenneker.Intercom.OpenApiClient.Models.ApiTemplateMapping.ApiTemplateMapping_body> Body { get => _explicitNullValueBody; set { _explicitNullValueBody = value; AdditionalData?.Remove("body"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("body"); else _explicitNullProperties?.Remove("body"); } }
-        private List<global::Soenneker.Intercom.OpenApiClient.Models.ApiTemplateMapping.ApiTemplateMapping_body> _explicitNullValueBody = default!;
+        public global::Soenneker.Intercom.OpenApiClient.Models.ApiTemplateMappingBody Body { get => _explicitNullValueBody; set { _explicitNullValueBody = value; AdditionalData?.Remove("body"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("body"); else _explicitNullProperties?.Remove("body"); } }
+        private global::Soenneker.Intercom.OpenApiClient.Models.ApiTemplateMappingBody _explicitNullValueBody = default!;
 #endif
         /// <summary>The node&apos;s unique identifier. It must start with `node`. A node whose id is blank isn&apos;t imported, though its child nodes are.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -107,7 +107,7 @@ namespace Soenneker.Intercom.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>(5)
             {
-                { "body", n => { Body = n.GetCollectionOfObjectValues<global::Soenneker.Intercom.OpenApiClient.Models.ApiTemplateMapping.ApiTemplateMapping_body>(global::Soenneker.Intercom.OpenApiClient.Models.ApiTemplateMapping.ApiTemplateMapping_body.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "body", n => { Body = n.GetObjectValue<global::Soenneker.Intercom.OpenApiClient.Models.ApiTemplateMappingBody>(global::Soenneker.Intercom.OpenApiClient.Models.ApiTemplateMappingBody.CreateFromDiscriminatorValue); } },
                 { "id", n => { Id = n.GetCollectionOfObjectValues<global::Soenneker.Intercom.OpenApiClient.Models.ApiTemplateMapping.ApiTemplateMapping_id>(global::Soenneker.Intercom.OpenApiClient.Models.ApiTemplateMapping.ApiTemplateMapping_id.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "item_id", n => { ItemId = n.GetCollectionOfObjectValues<global::Soenneker.Intercom.OpenApiClient.Models.ApiTemplateMapping.ApiTemplateMapping_item_id>(global::Soenneker.Intercom.OpenApiClient.Models.ApiTemplateMapping.ApiTemplateMapping_item_id.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "title", n => { Title = n.GetCollectionOfObjectValues<global::Soenneker.Intercom.OpenApiClient.Models.ApiTemplateMapping.ApiTemplateMapping_title>(global::Soenneker.Intercom.OpenApiClient.Models.ApiTemplateMapping.ApiTemplateMapping_title.CreateFromDiscriminatorValue)?.AsList(); } },
@@ -121,82 +121,13 @@ namespace Soenneker.Intercom.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteCollectionOfObjectValues<global::Soenneker.Intercom.OpenApiClient.Models.ApiTemplateMapping.ApiTemplateMapping_body>("body", Body);
+            writer.WriteObjectValue<global::Soenneker.Intercom.OpenApiClient.Models.ApiTemplateMappingBody>("body", Body);
             writer.WriteCollectionOfObjectValues<global::Soenneker.Intercom.OpenApiClient.Models.ApiTemplateMapping.ApiTemplateMapping_id>("id", Id);
             writer.WriteCollectionOfObjectValues<global::Soenneker.Intercom.OpenApiClient.Models.ApiTemplateMapping.ApiTemplateMapping_item_id>("item_id", ItemId);
             writer.WriteCollectionOfObjectValues<global::Soenneker.Intercom.OpenApiClient.Models.ApiTemplateMapping.ApiTemplateMapping_title>("title", Title);
             writer.WriteCollectionOfObjectValues<global::Soenneker.Intercom.OpenApiClient.Models.ApiTemplateMapping.ApiTemplateMapping_updated_at>("updated_at", UpdatedAt);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="int"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class ApiTemplateMapping_body : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="int"/></summary>
-            public int? Integer { get; set; }
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Soenneker.Intercom.OpenApiClient.Models.ApiTemplateMapping.ApiTemplateMapping_body"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Soenneker.Intercom.OpenApiClient.Models.ApiTemplateMapping.ApiTemplateMapping_body CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-            // A null union input must not initialize an object branch.
-            if (global::System.Object.ReferenceEquals(parseNode, null)) throw new global::System.ArgumentNullException(nameof(parseNode));
-            if (parseNode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) return new global::Soenneker.Intercom.OpenApiClient.Models.ApiTemplateMapping.ApiTemplateMapping_body();
-
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var mappingValue = parseNode.GetChildNode("")?.GetStringValue();
-                var result = new global::Soenneker.Intercom.OpenApiClient.Models.ApiTemplateMapping.ApiTemplateMapping_body();
-                if(parseNode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is global::Microsoft.Kiota.Abstractions.Serialization.UntypedInteger && parseNode.GetIntValue() is int integerValue)
-                {
-                    result.Integer = integerValue;
-                }
-                else if(parseNode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is global::Microsoft.Kiota.Abstractions.Serialization.UntypedString && parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-            // Empty composed wrappers serialize as JSON null.
-            if (global::System.Object.ReferenceEquals(writer, null)) throw new global::System.ArgumentNullException(nameof(writer));
-            if (Integer == null && String == null) { writer.WriteNullValue(null); return; }
-
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(Integer != null)
-                {
-                    writer.WriteIntValue(null, Integer);
-                }
-                else if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-            }
         }
         /// <summary>
         /// Composed type wrapper for classes <see cref="int"/>, <see cref="string"/>

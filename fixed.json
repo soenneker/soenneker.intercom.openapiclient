@@ -979,6 +979,7 @@
                         "inbound_conversations_change",
                         "inbox_access_change",
                         "inbox_bulk_action",
+                        "internal_agent_instruction_change",
                         "internal_agent_proposal_applied",
                         "message_deletion",
                         "ruleset_activation",
@@ -74806,6 +74807,82 @@
         "description": "Register a Fin Voice call with Intercom",
         "nullable": true
       },
+      "ApiTemplateMappingBody": {
+        "oneOf": [
+          {
+            "title": "One path",
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "The path to the content. Use \u0060[\u0022item\u0022]\u0060 when the item response is the content itself, such as a response of raw HTML or Markdown rather than JSON. A page whose whole item response is a JSON object or list isn\u0027t imported.",
+            "example": [
+              "item",
+              "body"
+            ]
+          },
+          {
+            "title": "List of sections",
+            "maxItems": 25,
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ApiTemplateMappingBodyListOfSectionsItem"
+            },
+            "description": "The sections that make up the content, in order. For example, to join three fields of one entry:\n\n\u0060\u0060\u0060json\n[\n  { \u0022path\u0022: [\u0022item\u0022, \u0022fields\u0022, \u0022introduction\u0022] },\n  { \u0022path\u0022: [\u0022item\u0022, \u0022fields\u0022, \u0022steps\u0022], \u0022heading\u0022: \u0022Steps\u0022 },\n  { \u0022path\u0022: [\u0022item\u0022, \u0022fields\u0022, \u0022troubleshooting\u0022], \u0022heading\u0022: \u0022Troubleshooting\u0022 }\n]\n\u0060\u0060\u0060",
+            "example": [
+              {
+                "path": [
+                  "item",
+                  "fields",
+                  "summary"
+                ]
+              },
+              {
+                "heading": "Steps",
+                "path": [
+                  "item",
+                  "fields",
+                  "steps"
+                ]
+              }
+            ]
+          }
+        ],
+        "description": "The page\u0027s content, in the format set by \u0060body_format\u0060. Send one path, or a list of up to 25 sections to join several fields into one page. Sections are imported in the order you list them, and \u0060body_format\u0060 applies to all of them. A section whose value is empty, or is a JSON object or list, is left out along with its heading. If the body starts with a heading that repeats the title, the heading is dropped, as the article shows its title. A page with no content in its body isn\u0027t imported. Checks: \u0060invalid\u0060, \u0060missing_item\u0060, \u0060invalid_heading\u0060 when a section\u0027s \u0060heading\u0060 isn\u0027t a string, and \u0060too_many\u0060 for more than 25 sections. Each is reported on \u0060mapping.body\u0060.",
+        "example": [
+          {
+            "path": [
+              "item",
+              "fields",
+              "introduction"
+            ]
+          },
+          {
+            "heading": "Steps",
+            "path": [
+              "item",
+              "fields",
+              "steps"
+            ]
+          },
+          {
+            "heading": "Troubleshooting",
+            "path": [
+              "item",
+              "fields",
+              "troubleshooting"
+            ]
+          }
+        ]
+      },
       "ChangeTicketTypeRequestTicketAttributesAdditionalProperties": {
         "anyOf": [
           {
@@ -76204,22 +76281,7 @@
             ]
           },
           "body": {
-            "type": "array",
-            "items": {
-              "anyOf": [
-                {
-                  "type": "integer"
-                },
-                {
-                  "type": "string"
-                }
-              ]
-            },
-            "description": "The body, in \u0060body_format\u0060. If it starts with a heading that repeats the title, the heading is dropped, as the article shows its title. Content whose body has no text and no image once sanitized isn\u0027t imported.",
-            "example": [
-              "item",
-              "body"
-            ]
+            "$ref": "#/components/schemas/ApiTemplateMappingBody"
           },
           "updated_at": {
             "type": "array",
@@ -76258,7 +76320,7 @@
             ]
           }
         },
-        "description": "Where each field of the imported content comes from. Each value is a list that starts with \u0060node\u0060 or \u0060item\u0060, followed by the keys to follow in it. An integer key indexes into a list. It must be an object (\u0060invalid\u0060) with \u0060id\u0060, \u0060title\u0060 and \u0060body\u0060 (\u0060missing_keys\u0060), and each value must have this form (\u0060invalid\u0060). A value can only start with \u0060item\u0060 if the template has an \u0060item\u0060 (\u0060missing_item\u0060)."
+        "description": "Where each field of the imported content comes from. Each value is a list that starts with \u0060node\u0060 or \u0060item\u0060, followed by the keys to follow in it. An integer key indexes into a list. \u0060body\u0060 can also be \u0060[\u0022item\u0022]\u0060, to use the whole item response, or a list of sections, each with its own path. The mapping must be an object (\u0060invalid\u0060) with \u0060id\u0060, \u0060title\u0060 and \u0060body\u0060 (\u0060missing_keys\u0060), and each value must have this form (\u0060invalid\u0060). A value can only start with \u0060item\u0060 if the template has an \u0060item\u0060 (\u0060missing_item\u0060)."
       },
       "ApiTemplateSourceLatestSync": {
         "type": "object",
@@ -79399,6 +79461,39 @@
         "properties": {
           "value": {
             "type": "string"
+          }
+        }
+      },
+      "ApiTemplateMappingBodyListOfSectionsItem": {
+        "required": [
+          "path"
+        ],
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "The path to the section\u0027s content, in the same form as a single \u0060body\u0060 path.",
+            "example": [
+              "item",
+              "fields",
+              "summary"
+            ]
+          },
+          "heading": {
+            "type": "string",
+            "description": "Optional. Plain text shown above the section as an \u0060\u003Ch2\u003E\u0060. Without it, the section has no added heading.",
+            "nullable": true,
+            "example": "Summary"
           }
         }
       },
@@ -84935,6 +85030,7 @@
           "inbound_conversations_change",
           "inbox_access_change",
           "inbox_bulk_action",
+          "internal_agent_instruction_change",
           "internal_agent_proposal_applied",
           "message_deletion",
           "ruleset_activation",
@@ -85639,6 +85735,10 @@
             {
               "value": "inbox_bulk_action",
               "name": "InboxBulkAction"
+            },
+            {
+              "value": "internal_agent_instruction_change",
+              "name": "InternalAgentInstructionChange"
             },
             {
               "value": "internal_agent_proposal_applied",
@@ -99503,6 +99603,33 @@
         },
         {
           "type": "boolean"
+        }
+      ]
+    },
+    "ApiTemplateMappingBodyListOfSections": {
+      "title": "List of sections",
+      "maxItems": 25,
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/ApiTemplateMappingBodyListOfSectionsItem"
+      },
+      "description": "The sections that make up the content, in order. For example, to join three fields of one entry:\n\n\u0060\u0060\u0060json\n[\n  { \u0022path\u0022: [\u0022item\u0022, \u0022fields\u0022, \u0022introduction\u0022] },\n  { \u0022path\u0022: [\u0022item\u0022, \u0022fields\u0022, \u0022steps\u0022], \u0022heading\u0022: \u0022Steps\u0022 },\n  { \u0022path\u0022: [\u0022item\u0022, \u0022fields\u0022, \u0022troubleshooting\u0022], \u0022heading\u0022: \u0022Troubleshooting\u0022 }\n]\n\u0060\u0060\u0060",
+      "example": [
+        {
+          "path": [
+            "item",
+            "fields",
+            "summary"
+          ]
+        },
+        {
+          "heading": "Steps",
+          "path": [
+            "item",
+            "fields",
+            "steps"
+          ]
         }
       ]
     },

@@ -420,6 +420,10 @@ namespace Soenneker.Intercom.OpenApiClient.Models
         #pragma warning disable CS1591
         InboxBulkAction,
         #pragma warning restore CS1591
+        [EnumMember(Value = "internal_agent_instruction_change")]
+        #pragma warning disable CS1591
+        InternalAgentInstructionChange,
+        #pragma warning restore CS1591
         [EnumMember(Value = "internal_agent_proposal_applied")]
         #pragma warning disable CS1591
         InternalAgentProposalApplied,
