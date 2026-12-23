@@ -1496,9 +1496,25 @@ namespace Soenneker.Intercom.OpenApiClient.Models
         #pragma warning disable CS1591
         ScheduleTemplateDeletion,
         #pragma warning restore CS1591
+        [EnumMember(Value = "workstream_deletion")]
+        #pragma warning disable CS1591
+        WorkstreamDeletion,
+        #pragma warning restore CS1591
         [EnumMember(Value = "schedule_template_apply")]
         #pragma warning disable CS1591
         ScheduleTemplateApply,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "wfm_calendar_events_bulk_create")]
+        #pragma warning disable CS1591
+        WfmCalendarEventsBulkCreate,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "schedule_event_change")]
+        #pragma warning disable CS1591
+        ScheduleEventChange,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "schedule_events_changed")]
+        #pragma warning disable CS1591
+        ScheduleEventsChanged,
         #pragma warning restore CS1591
         [EnumMember(Value = "wfm_google_calendar_connected")]
         #pragma warning disable CS1591
@@ -1563,6 +1579,14 @@ namespace Soenneker.Intercom.OpenApiClient.Models
         [EnumMember(Value = "activity_type_creation")]
         #pragma warning disable CS1591
         ActivityTypeCreation,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "activity_type_deletion")]
+        #pragma warning disable CS1591
+        ActivityTypeDeletion,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "activity_type_update")]
+        #pragma warning disable CS1591
+        ActivityTypeUpdate,
         #pragma warning restore CS1591
         [EnumMember(Value = "masked_admin_avatar_change")]
         #pragma warning disable CS1591

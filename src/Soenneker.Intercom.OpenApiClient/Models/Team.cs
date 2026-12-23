@@ -46,7 +46,7 @@ namespace Soenneker.Intercom.OpenApiClient.Models
         public List<int?> AdminIds { get => _explicitNullValueAdminIds; set { _explicitNullValueAdminIds = value; AdditionalData?.Remove("admin_ids"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("admin_ids"); else _explicitNullProperties?.Remove("admin_ids"); } }
         private List<int?> _explicitNullValueAdminIds = default!;
 #endif
-        /// <summary>Admin priority levels for the team</summary>
+        /// <summary>Admin priority levels for the team. This field is only present when the team&apos;s distribution type is load balanced.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Intercom.OpenApiClient.Models.AdminPriorityLevel? AdminPriorityLevel { get => _explicitNullValueAdminPriorityLevel; set { _explicitNullValueAdminPriorityLevel = value; AdditionalData?.Remove("admin_priority_level"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("admin_priority_level"); else _explicitNullProperties?.Remove("admin_priority_level"); } }
@@ -59,7 +59,7 @@ namespace Soenneker.Intercom.OpenApiClient.Models
         /// <summary>The assignment limit for the team. This field is only present when the team&apos;s distribution type is load balanced.</summary>
         public int? AssignmentLimit { get => _explicitNullValueAssignmentLimit; set { _explicitNullValueAssignmentLimit = value; AdditionalData?.Remove("assignment_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("assignment_limit"); else _explicitNullProperties?.Remove("assignment_limit"); } }
         private int? _explicitNullValueAssignmentLimit = default!;
-        /// <summary>Describes how assignments are distributed among the team members</summary>
+        /// <summary>Describes how assignments are distributed among the team members: `round_robin`, `load_balanced` or `manual`, or `null` when the team has no distribution method saved.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? DistributionMethod { get => _explicitNullValueDistributionMethod; set { _explicitNullValueDistributionMethod = value; AdditionalData?.Remove("distribution_method"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("distribution_method"); else _explicitNullProperties?.Remove("distribution_method"); } }

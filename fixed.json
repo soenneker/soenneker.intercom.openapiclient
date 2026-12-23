@@ -1248,7 +1248,11 @@
                         "schedule_template_update",
                         "schedule_template_creation",
                         "schedule_template_deletion",
+                        "workstream_deletion",
                         "schedule_template_apply",
+                        "wfm_calendar_events_bulk_create",
+                        "schedule_event_change",
+                        "schedule_events_changed",
                         "wfm_google_calendar_connected",
                         "wfm_google_calendar_disconnected",
                         "wfm_google_calendar_sync_setting_change",
@@ -1265,6 +1269,8 @@
                         "calendar_mapping_rule_deletion",
                         "calendar_mapping_rule_update",
                         "activity_type_creation",
+                        "activity_type_deletion",
+                        "activity_type_update",
                         "masked_admin_avatar_change"
                       ]
                     }
@@ -27603,7 +27609,7 @@
           "Conversations"
         ],
         "summary": "Creates a conversation",
-        "description": "You can create a conversation that has been initiated by a contact (ie. user or lead).\nThe conversation can be an in-app message only.\n\n{% admonition type=\u0022info\u0022 name=\u0022Sending for visitors\u0022 %}\nYou can also send a message from a visitor by specifying their \u0060id\u0060 value in the \u0060from\u0060 field, along with a \u0060type\u0060 field value of \u0060lead\u0060.\nThis visitor will be automatically converted to a contact with a lead role once the conversation is created.\n{% /admonition %}\n\nThis will return the Message model that has been created.\n\n",
+        "description": "You can create a conversation that has been initiated by a contact (ie. user or lead).\nBy default, the conversation is created as an in-app message. Set \u0060message_type\u0060 to \u0060email\u0060 to create it on the email channel instead; \u0060subject\u0060 is then required.\n\n{% admonition type=\u0022info\u0022 name=\u0022Sending for visitors\u0022 %}\nYou can also send a message from a visitor by specifying their \u0060id\u0060 value in the \u0060from\u0060 field, along with a \u0060type\u0060 field value of \u0060lead\u0060.\nThis visitor will be automatically converted to a contact with a lead role once the conversation is created.\n{% /admonition %}\n\nThis will return the Message model that has been created.\n\n",
         "operationId": "CreateConversation",
         "parameters": [
           {
@@ -30378,7 +30384,7 @@
           "Conversations"
         ],
         "summary": "Manage a conversation",
-        "description": "For managing conversations you can:\n- Close a conversation\n- Snooze a conversation to reopen on a future date\n- Open a conversation which is \u0060snoozed\u0060 or \u0060closed\u0060\n- Assign a conversation to an admin and/or team.\n\n{% admonition type=\u0022info\u0022 name=\u0022Sending messages\u0022 %}\nTo send a comment, note or quick reply, use [Reply to a conversation](/docs/references/preview/rest-api/api.intercom.io/conversations/replyconversation).\n{% /admonition %}\n\nIf the conversation is a ticket, the access token must include the \u0060write_tickets\u0060 scope. Without it, the request returns a \u0060401\u0060 with the error code \u0060token_unauthorized\u0060.\n",
+        "description": "For managing conversations you can:\n- Close a conversation\n- Snooze a conversation to reopen on a future date\n- Open a conversation which is \u0060snoozed\u0060 or \u0060closed\u0060\n- Assign a conversation to an admin and/or team.\n\n{% admonition type=\u0022info\u0022 name=\u0022Sending messages\u0022 %}\nTo send a comment, note or quick reply, use [Reply to a conversation](/docs/references/preview/rest-api/api.intercom.io/conversations/replyconversation).\n{% /admonition %}\n\nIf the conversation is a ticket, the access token must include the \u0060write_tickets\u0060 scope. Without it, the request returns a \u0060401\u0060 with the error code \u0060token_unauthorized\u0060.\n\nIf the conversation has no admin assignee, opening it, or closing it with a message, can assign it to the admin given in \u0060admin_id\u0060, when that admin can be assigned conversations in the workspace.\n",
         "operationId": "ManageConversation",
         "parameters": [
           {
@@ -58378,7 +58384,7 @@
             ]
           }
         },
-        "description": "Admin priority levels for the team",
+        "description": "Admin priority levels for the team. This field is only present when the team\u0027s distribution type is load balanced.",
         "nullable": true
       },
       "AdminPriorityLevelRequest": {
@@ -65664,6 +65670,11 @@
             "example": 1671028894,
             "x-client-original-format": "date-time"
           },
+          "message_type": {
+            "type": "string",
+            "description": "The type of message to create. Set to \u0060email\u0060 to create the conversation on the email channel; \u0060subject\u0060 is then required. When omitted, the conversation is created as an in-app message.",
+            "example": "email"
+          },
           "brand_id": {
             "type": "string",
             "description": "The unique identifier of the brand to associate with this conversation.",
@@ -72841,7 +72852,7 @@
           },
           "distribution_method": {
             "type": "string",
-            "description": "Describes how assignments are distributed among the team members",
+            "description": "Describes how assignments are distributed among the team members: \u0060round_robin\u0060, \u0060load_balanced\u0060 or \u0060manual\u0060, or \u0060null\u0060 when the team has no distribution method saved.",
             "nullable": true,
             "example": "round_robin"
           }
@@ -85299,7 +85310,11 @@
           "schedule_template_update",
           "schedule_template_creation",
           "schedule_template_deletion",
+          "workstream_deletion",
           "schedule_template_apply",
+          "wfm_calendar_events_bulk_create",
+          "schedule_event_change",
+          "schedule_events_changed",
           "wfm_google_calendar_connected",
           "wfm_google_calendar_disconnected",
           "wfm_google_calendar_sync_setting_change",
@@ -85316,6 +85331,8 @@
           "calendar_mapping_rule_deletion",
           "calendar_mapping_rule_update",
           "activity_type_creation",
+          "activity_type_deletion",
+          "activity_type_update",
           "masked_admin_avatar_change"
         ],
         "type": "string",
@@ -86813,8 +86830,24 @@
               "name": "ScheduleTemplateDeletion"
             },
             {
+              "value": "workstream_deletion",
+              "name": "WorkstreamDeletion"
+            },
+            {
               "value": "schedule_template_apply",
               "name": "ScheduleTemplateApply"
+            },
+            {
+              "value": "wfm_calendar_events_bulk_create",
+              "name": "WfmCalendarEventsBulkCreate"
+            },
+            {
+              "value": "schedule_event_change",
+              "name": "ScheduleEventChange"
+            },
+            {
+              "value": "schedule_events_changed",
+              "name": "ScheduleEventsChanged"
             },
             {
               "value": "wfm_google_calendar_connected",
@@ -86879,6 +86912,14 @@
             {
               "value": "activity_type_creation",
               "name": "ActivityTypeCreation"
+            },
+            {
+              "value": "activity_type_deletion",
+              "name": "ActivityTypeDeletion"
+            },
+            {
+              "value": "activity_type_update",
+              "name": "ActivityTypeUpdate"
             },
             {
               "value": "masked_admin_avatar_change",

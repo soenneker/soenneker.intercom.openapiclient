@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Intercom.OpenApiClient.Models
 {
     /// <summary>
-    /// Admin priority levels for the team
+    /// Admin priority levels for the team. This field is only present when the team&apos;s distribution type is load balanced.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class AdminPriorityLevel : IAdditionalDataHolder, IParsable
